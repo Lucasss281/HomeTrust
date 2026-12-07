@@ -1,84 +1,58 @@
-
 <!DOCTYPE html>
-<html lang="pt">
-
+<html lang="pt-PT">
 <head>
-
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <!-- Site pensado só para computador -->
+    <meta name="viewport" content="width=1280">
 
-    <meta name="description"
-          content="DOMYRA - Serviços de programação e informática.">
+    <meta name="description" content="DOMYRA - Serviços de programação e informática.">
 
     <title>DOMYRA | Programação e Informática</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/logo-icone.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 
-
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-codigo" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></symbol>
+    <symbol id="ic-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></symbol>
+    <symbol id="ic-visto" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="ic-enviar" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+    <symbol id="ic-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="ic-telefone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="ic-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="ic-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 
 
 <!-- =================================================
      1. HEADER
 ================================================== -->
 
-<header>
+<header class="cabecalho">
 
-    <div class="header-inner">
+    <div class="cabecalho-dentro">
 
+        <a href="empresa.html" class="logo">
+            <img src="img/logo-icone.png" alt="Logótipo DOMYRA">
+            <span>DOMYRA</span>
+        </a>
 
-        <!-- PRIMEIRA BARRA -->
-
-        <div class="top-bar">
-
-            <a href="index.html" class="logo-bolha">
-
-                <img
-                    src="Logotipo%20-%20HomeTrust%20-%20Sem%20fundo.png"
-                    alt="Logótipo DOMYRA"
-                    class="logo-img"
-                >
-
-                <span>HomeTrust</span>
-
-            </a>
-
-
-            <a href="#contactos" class="download-btn">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                Fale connosco
-            </a>
-
-        </div>
-
-
-        <!-- SEGUNDA BARRA -->
-
-        <nav class="nav-bar">
-
-            <div class="nav-links">
-
-                <a href="#sobre">Sobre nós</a>
-
-                <a href="#contactos">Contactos</a>
-
-                <a href="index.html">Site de aplicação</a>
-
-            </div>
-
-
-            <a href="#contactos"
-               class="user-circle"
-               aria-label="Área de utilizador">
-
-                LO
-
-            </a>
-
+        <nav class="menu">
+            <a href="#sobre">Sobre nós</a>
+            <a href="#como-trabalhamos">Como trabalhamos</a>
+            <a href="#projeto">Projeto HomeTrust</a>
+            <a href="#equipa">Equipa</a>
+            <a href="index.html" class="menu-pagina">A aplicação</a>
         </nav>
 
     </div>
@@ -86,442 +60,262 @@
 </header>
 
 
-
 <!-- =================================================
-     2. CONTEÚDO PRINCIPAL
+     2. CONTEÚDO
 ================================================== -->
 
-<main>
+<main class="conteudo">
 
 
-<!-- =================================================
-     3. INÍCIO
-================================================== -->
+    <!-- =================================================
+         3. INÍCIO
+    ================================================== -->
 
-<section id="topo" class="hero container">
+    <section id="inicio" class="inicio inicio-empresa">
 
+        <div class="inicio-texto">
 
-    <!-- CARTÃO BRANCO -->
+            <h1>Tecnologia com confiança na <mark>DOMYRA</mark></h1>
 
-    <div class="hero-content reveal is-visible">
+            <p class="inicio-sub">
+                Somos uma empresa de serviços de programação e informática,
+                dedicada a criar soluções digitais simples e eficazes para os
+                nossos clientes.
+            </p>
 
-        <p class="eyebrow">
-            Programação e informática
-        </p>
-
-
-        <h1>
-            Tecnologia com confiança na
-            <span class="brand-text">DOMYRA</span>
-        </h1>
-
-
-        <p>
-            Somos uma empresa de serviços de programação
-            e informática, dedicada a criar soluções digitais
-            simples e eficazes para os nossos clientes.
-        </p>
-
-
-        <div class="hero-actions">
-
-            <a href="index.html" class="btn-primary">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-                Ver site de aplicação
-            </a>
-
-            <a href="#sobre" class="btn-secondary">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
-                Conhecer a empresa
-            </a>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- PAINEL ESCURO -->
-
-    <div class="hero-panel reveal is-visible">
-
-        <p>
-            O que fazemos, em poucas palavras.
-        </p>
-
-
-        <!-- SIMULAÇÃO DE TELEMÓVEL -->
-
-        <div class="phone">
-
-            <div class="phone-notch"></div>
-
-
-            <div class="phone-header">
-                DOMYRA
-            </div>
-
-
-            <div class="phone-property">
-
-                <div class="phone-image"></div>
-
-                <b>Programação</b>
-
-                <p>Websites, apps e software à medida</p>
-
-                <span class="phone-score">
-                    Desenvolvimento
-                </span>
-
-            </div>
-
-
-            <div class="phone-property">
-
-                <div class="phone-image"></div>
-
-                <b>Informática</b>
-
-                <p>Suporte, manutenção e consultoria</p>
-
-                <span class="phone-score">
-                    Serviços técnicos
-                </span>
-
+            <div class="botoes">
+                <a href="#sobre" class="botao botao-escuro">Conhecer a empresa</a>
+                <a href="index.html" class="botao botao-linha">Ver a aplicação HomeTrust</a>
             </div>
 
         </div>
 
-    </div>
 
-</section>
+        <!-- Ficha rápida da empresa -->
 
+        <dl class="ficha">
+            <div><dt>Área</dt><dd>Programação e informática</dd></div>
+            <div><dt>Clientes</dt><dd>Empresas e particulares</dd></div>
+            <div><dt>Atendimento</dt><dd>Presencial e online</dd></div>
+            <div><dt>Horário</dt><dd>Segunda a sexta, 9h00 – 18h00</dd></div>
+            <div><dt>Projeto principal</dt><dd><a href="index.html">HomeTrust →</a></dd></div>
+        </dl>
 
-
-<!-- =================================================
-     4. SOBRE NÓS
-================================================== -->
-
-<section class="block" id="sobre">
-
-    <div class="container">
-
-        <div class="about">
+    </section>
 
 
-            <!-- APRESENTAÇÃO -->
+    <!-- =================================================
+         4. SOBRE NÓS
+    ================================================== -->
+
+    <section id="sobre" class="bloco">
+
+        <div class="bloco-cabecalho">
+            <h2>Sobre nós</h2>
+            <p>
+                Desenvolvemos soluções digitais e apoiamos os nossos clientes em
+                tudo o que diz respeito à tecnologia.
+            </p>
+        </div>
+
+        <div class="areas">
+
+            <article class="area">
+                <svg class="icone"><use href="#ic-codigo"/></svg>
+                <h3>Programação</h3>
+                <p>Criação de websites, aplicações e software à medida das necessidades de cada cliente.</p>
+                <ul>
+                    <li><svg class="icone"><use href="#ic-visto"/></svg> Websites institucionais</li>
+                    <li><svg class="icone"><use href="#ic-visto"/></svg> Aplicações móveis</li>
+                    <li><svg class="icone"><use href="#ic-visto"/></svg> Software de gestão à medida</li>
+                </ul>
+            </article>
+
+            <article class="area area-escura">
+                <svg class="icone"><use href="#ic-monitor"/></svg>
+                <h3>Informática</h3>
+                <p>Suporte técnico, manutenção de equipamentos e consultoria para empresas e particulares.</p>
+                <ul>
+                    <li><svg class="icone"><use href="#ic-visto"/></svg> Suporte técnico</li>
+                    <li><svg class="icone"><use href="#ic-visto"/></svg> Manutenção de equipamentos</li>
+                    <li><svg class="icone"><use href="#ic-visto"/></svg> Consultoria informática</li>
+                </ul>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         5. COMO TRABALHAMOS
+    ================================================== -->
+
+    <section id="como-trabalhamos" class="bloco">
+
+        <div class="bloco-cabecalho">
+            <h2>Como trabalhamos</h2>
+            <p>
+                Do pedido à entrega, cada projeto segue as mesmas quatro fases,
+                para o cliente saber sempre em que ponto está.
+            </p>
+        </div>
+
+        <ol class="linha-passos">
+            <li>
+                <span class="passo-num">1</span>
+                <b>Conversa inicial</b>
+                <p>Ouvimos o que o cliente precisa e tiramos todas as dúvidas.</p>
+            </li>
+            <li>
+                <span class="passo-num">2</span>
+                <b>Proposta</b>
+                <p>Enviamos um orçamento com prazos e o que está incluído.</p>
+            </li>
+            <li>
+                <span class="passo-num">3</span>
+                <b>Desenvolvimento</b>
+                <p>Construímos a solução e mostramos o progresso pelo caminho.</p>
+            </li>
+            <li>
+                <span class="passo-num">4</span>
+                <b>Acompanhamento</b>
+                <p>Depois da entrega, continuamos disponíveis para apoio e manutenção.</p>
+            </li>
+        </ol>
+
+    </section>
+
+
+    <!-- =================================================
+         6. PROJETO EM DESTAQUE
+    ================================================== -->
+
+    <section id="projeto" class="bloco">
+
+        <div class="projeto">
+
+            <div class="projeto-logo">
+                <img src="img/logo.png" alt="Logótipo HomeTrust">
+            </div>
 
             <div>
-
-                <div class="section-head">
-
-                    <p class="eyebrow">Sobre nós</p>
-
-                    <h2>
-                        Quem é a DOMYRA.
-                    </h2>
-
-                    <p>
-                        A DOMYRA é uma empresa de serviços de
-                        programação e informática. Desenvolvemos
-                        soluções digitais e apoiamos os nossos
-                        clientes em tudo o que diz respeito à
-                        tecnologia.
-                    </p>
-
-                </div>
-
-
-                <div class="callout">
-
-                    <b>Um dos nossos projetos.</b>
-
-                    A HomeTrust, a nossa plataforma de
-                    arrendamento, é um exemplo do nosso
-                    trabalho.
-
-                    <a href="index.html" class="callout-link">
-                        Ver a aplicação →
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- INFORMAÇÕES -->
-
-            <div class="facts">
-
-
-                <article>
-
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 9 3 3-3 3"/><path d="m13 15 3-3-3-3" transform="translate(-1 0)"/></svg>
-                    </div>
-
-                    <h3>Programação</h3>
-
-                    <p>
-                        Criação de websites, aplicações e
-                        software à medida das necessidades
-                        de cada cliente.
-                    </p>
-
-                </article>
-
-
-                <article>
-
-                    <div class="card-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
-                    </div>
-
-                    <h3>Informática</h3>
-
-                    <p>
-                        Suporte técnico, manutenção de
-                        equipamentos e consultoria para
-                        empresas e particulares.
-                    </p>
-
-                </article>
-
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-
-
-<!-- =================================================
-     9. CONTACTOS
-================================================== -->
-
-<section class="block" id="contactos">
-
-    <div class="container">
-
-
-        <div class="contact-card">
-
-
-            <!-- LADO ESCURO: INFORMAÇÕES DE CONTACTO -->
-
-            <div class="contact-info">
-
-                <p class="eyebrow">Contactos</p>
-
-                <h2>
-                    Fale connosco.
-                </h2>
-
-                <p class="contact-intro">
-                    Tem um projeto em mente ou precisa de
-                    apoio informático? Envie-nos uma mensagem
-                    e respondemos o mais depressa possível.
+                <h2>Projeto HomeTrust</h2>
+                <p>
+                    A nossa plataforma de arrendamento. Junta senhorios e
+                    inquilinos numa só aplicação, com anúncios, candidaturas
+                    e uma pontuação de fiabilidade de 0 a 100.
                 </p>
-
-
-                <ul class="contact-list">
-
-                    <!-- Substituir pelo email verdadeiro -->
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Email</span>
-                            <a href="mailto:geral@domyra.pt">geral@domyra.pt</a>
-                        </div>
-                    </li>
-
-                    <!-- Substituir pelo número verdadeiro -->
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Telefone</span>
-                            <a href="tel:+351912345678">+351 217 690 101</a>
-                        </div>
-                    </li>
-
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Horário</span>
-                            <span>Segunda a sexta, 9h00 – 18h00</span>
-                        </div>
-                    </li>
-
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Localização</span>
-                            <span>Portugal · Atendimento presencial e online</span>
-                        </div>
-                    </li>
-
+                <ul class="projeto-tags">
+                    <li>Aplicação móvel</li>
+                    <li>Base de dados</li>
+                    <li>Pontuação de fiabilidade</li>
+                    <li>Site da aplicação</li>
                 </ul>
-
+                <a href="index.html" class="botao botao-escuro">
+                    Ver a aplicação
+                    <svg class="icone"><use href="#ic-seta"/></svg>
+                </a>
             </div>
-
-
-
-            <!-- LADO BRANCO: FORMULÁRIO -->
-
-            <form class="contact-form" data-email="geral@domyra.pt" novalidate>
-
-                <div class="form-row">
-
-                    <label class="form-field">
-                        <span>Nome</span>
-                        <input type="text" name="nome" placeholder="O seu nome" autocomplete="name" required>
-                    </label>
-
-                    <label class="form-field">
-                        <span>Email</span>
-                        <input type="email" name="email" placeholder="nome@exemplo.pt" autocomplete="email" required>
-                    </label>
-
-                </div>
-
-
-                <label class="form-field">
-                    <span>Assunto</span>
-                    <select name="assunto" required>
-                        <option value="Pedido de orçamento">Pedido de orçamento</option>
-                        <option value="Programação (websites e apps)">Programação (websites e apps)</option>
-                        <option value="Suporte informático">Suporte informático</option>
-                        <option value="Aplicação HomeTrust">Aplicação HomeTrust</option>
-                        <option value="Outro assunto">Outro assunto</option>
-                    </select>
-                </label>
-
-
-                <label class="form-field">
-                    <span>Mensagem</span>
-                    <textarea name="mensagem" rows="5" placeholder="Conte-nos um pouco sobre o que precisa..." required></textarea>
-                </label>
-
-
-                <button type="submit" class="btn-primary contact-submit">
-                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-                    Enviar mensagem
-                </button>
-
-                <p class="form-status" role="status" aria-live="polite"></p>
-
-            </form>
-
 
         </div>
 
-    </div>
+    </section>
 
-</section>
+
+    <!-- =================================================
+         7. EQUIPA
+    ================================================== -->
+
+    <section id="equipa" class="bloco">
+
+        <div class="bloco-cabecalho">
+            <h2>Equipa</h2>
+            <p>Quem está por trás da DOMYRA: os três sócios da empresa.</p>
+        </div>
+
+        <!-- Para pôr fotografias: trocar <span class="foto">LO</span> por <img class="foto" src="img/lucas.jpg" alt="Lucas Oliveira"> -->
+        <div class="equipa">
+            <article><span class="foto">LO</span><div><h3>Lucas Oliveira</h3><p>Sócio</p></div></article>
+            <article><span class="foto">RP</span><div><h3>Rodrigo Pinto</h3><p>Sócio</p></div></article>
+            <article><span class="foto">UH</span><div><h3>Usman Hussain</h3><p>Sócio</p></div></article>
+        </div>
+
+    </section>
 
 
 </main>
 
 
-
 <!-- =================================================
-     10. RODAPÉ
+     8. RODAPÉ (com os contactos)
 ================================================== -->
 
-<footer>
+<footer class="rodape" id="contactos">
 
-    <div class="footer-inner">
+    <div class="rodape-dentro">
 
+        <div class="rodape-cima">
 
-        <div class="footer-logo">
-            <span class="brand-text">DOMYRA</span>
+            <!-- MARCA -->
+            <div class="rodape-marca">
+                <a href="empresa.html" class="logo logo-branco">
+                    <img src="img/logo-icone-branco.png" alt="Logótipo DOMYRA">
+                    <span>DOMYRA</span>
+                </a>
+                <p>
+                    Serviços de programação e informática. Tem um projeto em
+                    mente ou precisa de apoio? Fale connosco.
+                </p>
+            </div>
+
+            <!-- COLUNA: EMPRESA -->
+            <div class="rodape-coluna">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#sobre">Sobre nós</a></li>
+                    <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
+                    <li><a href="#equipa">Equipa</a></li>
+                </ul>
+            </div>
+
+            <!-- COLUNA: APLICAÇÃO -->
+            <div class="rodape-coluna">
+                <h4>Aplicação</h4>
+                <ul>
+                    <li><a href="index.html">HomeTrust</a></li>
+                    <li><a href="index.html#fiabilidade">Fiabilidade</a></li>
+                    <li><a href="index.html#planos">Planos</a></li>
+                </ul>
+            </div>
+
+            <!-- COLUNA: CONTACTOS -->
+            <div class="rodape-coluna">
+                <h4>Contactos</h4>
+                <ul class="rodape-contactos">
+                    <!-- Substituir pelo email verdadeiro -->
+                    <li><svg class="icone"><use href="#ic-email"/></svg><a href="mailto:geral@domyra.pt">geral@domyra.pt</a></li>
+                    <!-- Substituir pelo número verdadeiro -->
+                    <li><svg class="icone"><use href="#ic-telefone"/></svg><a href="tel:+351217690101">+351 217 690 101</a></li>
+                    <li><svg class="icone"><use href="#ic-relogio"/></svg><span>Seg. a sex., 9h00 – 18h00</span></li>
+                    <li><svg class="icone"><use href="#ic-local"/></svg><span>Portugal · presencial e online</span></li>
+                </ul>
+            </div>
+
         </div>
 
-
-        <div class="footer-links">
-
-            <a href="#sobre">Sobre nós</a>
-
-            <a href="index.html">A aplicação</a>
-
-            <a href="#contactos">Contactos</a>
-
+        <div class="rodape-baixo">
+            <p>© 2026 DOMYRA · Programação e informática</p>
+            <p class="rodape-links"><span>Privacidade</span><span>Termos</span><span>Cookies</span></p>
+            <a href="#inicio" class="rodape-topo">Voltar ao topo ↑</a>
         </div>
-
-
-        <div class="footer-legal">
-
-            © 2026 DOMYRA · Privacidade · Termos ·
-            Informações da empresa
-
-        </div>
-
 
     </div>
 
 </footer>
 
 
-<script>
-
-    /* Animações de entrada ao fazer scroll */
-
-    const revealSelectors = [
-        ".section-head",
-        ".callout",
-        ".facts article",
-        ".contact-card"
-    ];
-
-    const revealElements = document.querySelectorAll(revealSelectors.join(", "));
-
-    revealElements.forEach(function (element) {
-        element.classList.add("reveal");
-    });
-
-    const observer = new IntersectionObserver(
-        function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.12 }
-    );
-
-    revealElements.forEach(function (element) {
-        observer.observe(element);
-    });
-
-    /* Escalonamento entre cartões da mesma grelha */
-
-    document.querySelectorAll(
-        ".facts"
-    ).forEach(function (grid) {
-        grid.classList.add("reveal-group");
-    });
-
-</script>
-
-<script src="contactos.js"></script>
+<script src="js/script.js"></script>
 
 </body>
-
 </html>

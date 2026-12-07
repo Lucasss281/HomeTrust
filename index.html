@@ -1,1284 +1,705 @@
-<!doctype html>
-<html lang="pt">
-  <head>
-    <meta charset="UTF-8" />
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Site pensado só para computador: no telemóvel aparece a versão de computador reduzida -->
+    <meta name="viewport" content="width=1280">
 
-    <meta
-      name="description"
-      content="HomeTrust - Como funciona a aplicação de arrendamento com pontuação de fiabilidade."
-    />
+    <meta name="description" content="HomeTrust - aplicação de arrendamento com pontuação de fiabilidade.">
 
-    <title>HomeTrust | Como funciona a aplicação</title>
+    <title>HomeTrust | A aplicação</title>
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
+    <link rel="icon" href="img/logo-icone.png">
 
-  <body>
-    <!-- =================================================
+    <!-- Fonte: Figtree (títulos e texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+<!-- Ícones usados no site (cada um é chamado com <use href="#nome">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-casa" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="ic-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 5.5"/><path d="M18 14.8c2 .8 3.2 2.5 3.2 5.2"/></symbol>
+    <symbol id="ic-escudo" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ic-olho" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/></symbol>
+    <symbol id="ic-grelha" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="ic-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="ic-enviar" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+    <symbol id="ic-estrela" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="ic-documento" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></symbol>
+    <symbol id="ic-visto" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="ic-traco" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="ic-descarregar" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="ic-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="ic-telefone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="ic-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="ic-acompanhar" viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-4-6.9"/><path d="M21 4v5h-5"/></symbol>
+    <symbol id="ic-contrato" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="m9 15 2 2 4-4"/></symbol>
+</svg>
+
+
+<!-- =================================================
      1. HEADER
 ================================================== -->
 
-    <header>
-      <div class="header-inner">
-        <!-- PRIMEIRA BARRA -->
+<header class="cabecalho">
 
-        <div class="top-bar">
-          <a href="index.html" class="logo-bolha">
-            <img
-              src="Logotipo%20-%20HomeTrust%20-%20Sem%20fundo.png"
-              alt="Logótipo HomeTrust"
-              class="logo-img"
-            />
+    <div class="cabecalho-dentro">
 
-            <span>HomeTrust</span>
-          </a>
+        <a href="index.html" class="logo">
+            <img src="img/logo-icone.png" alt="Logótipo HomeTrust">
+            <span>Home<b>Trust</b></span>
+        </a>
 
-          <a href="#contactos" class="download-btn">
-            <svg
-              class="btn-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3v12" />
-              <path d="m7 10 5 5 5-5" />
-              <path d="M5 21h14" />
-            </svg>
-            Descarregar app
-          </a>
-        </div>
-
-        <!-- SEGUNDA BARRA -->
-
-        <nav class="nav-bar">
-          <div class="nav-links">
+        <nav class="menu">
             <a href="#como-funciona">Como funciona</a>
-
             <a href="#fiabilidade">Fiabilidade</a>
-
-            <a href="#destaques">Destaques</a>
-
-            <a href="#funcionalidades">Funcionalidades</a>
-
-            <a href="#servicos">Serviços</a>
-
+            <a href="#funcionalidades">Funcionalidades e serviços</a>
             <a href="#planos">Planos</a>
-
-            <a href="#contactos">Contactos</a>
-
-            <a href="empresa.html">A empresa</a>
-          </div>
-
-          <a
-            href="#contactos"
-            class="user-circle"
-            aria-label="Área de utilizador"
-          >
-            LO
-          </a>
+            <a href="empresa.html" class="menu-pagina">A empresa</a>
         </nav>
-      </div>
-    </header>
+
+        <a href="#planos" class="botao botao-escuro botao-pequeno">
+            <svg class="icone"><use href="#ic-descarregar"/></svg>
+            Descarregar app
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =================================================
+     2. CONTEÚDO
+================================================== -->
+
+<main class="conteudo">
+
 
     <!-- =================================================
-     2. CONTEÚDO PRINCIPAL
-================================================== -->
+         3. INÍCIO
+    ================================================== -->
 
-    <main>
-      <!-- =================================================
-     3. INÍCIO
-================================================== -->
+    <section id="inicio" class="inicio">
 
-      <section id="topo" class="hero container">
-        <!-- CARTÃO BRANCO -->
+        <div class="inicio-texto">
 
-        <div class="hero-content reveal is-visible">
-          <p class="eyebrow">A nossa aplicação</p>
+            <h1>Todo o arrendamento na <mark>HomeTrust</mark></h1>
 
-          <h1>
-            Todo o arrendamento na
-            <span class="brand-text">HomeTrust</span>
-          </h1>
+            <p class="inicio-sub">
+                Pesquise casas, candidate-se e acompanhe a sua fiabilidade — tudo no mesmo sítio, do primeiro
+                clique ao contrato assinado.
+            </p>
 
-          <p>
-            Pesquise casas, candidate-se, converse com o senhorio e acompanhe a
-            sua fiabilidade — tudo no mesmo sítio, do primeiro clique ao
-            contrato assinado.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#como-funciona" class="btn-primary">
-              <svg
-                class="btn-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="m10 8 4 4-4 4" />
-              </svg>
-              Como funciona
-            </a>
-
-            <a href="#fiabilidade" class="btn-secondary">
-              <svg
-                class="btn-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              Pontuação de fiabilidade
-            </a>
-          </div>
-        </div>
-
-        <!-- PAINEL ESCURO -->
-
-        <div class="hero-panel reveal is-visible">
-          <p>Um olhar sobre a aplicação.</p>
-
-          <!-- SIMULAÇÃO DE TELEMÓVEL -->
-
-          <div class="phone">
-            <div class="phone-notch"></div>
-
-            <div class="phone-header">HomeTrust</div>
-
-            <div class="phone-property">
-              <div class="phone-image"></div>
-
-              <b>Apartamento T2</b>
-
-              <p>Lisboa · 850 €/mês</p>
-
-              <span class="phone-score"> Fiabilidade verificada </span>
+            <div class="botoes">
+                <a href="#como-funciona" class="botao botao-escuro">Ver como funciona</a>
+                <a href="#fiabilidade" class="botao botao-linha">Como é dada a nota</a>
             </div>
 
-            <div class="phone-property">
-              <div class="phone-image"></div>
-
-              <b>Apartamento T1</b>
-
-              <p>Porto · 700 €/mês</p>
-
-              <span class="phone-score"> Candidatura disponível </span>
-            </div>
-          </div>
         </div>
-      </section>
 
-      <!-- =================================================
-     4. COMO FUNCIONA
-================================================== -->
 
-      <section class="block" id="como-funciona">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Como funciona</p>
+        <!-- Ilustração: casa com uma placa de "Arrenda-se"
+             A casa é um desenho em SVG; a placa é HTML para o texto ficar nítido. -->
 
-            <h2>Do anúncio à decisão, dentro da aplicação.</h2>
+        <div class="inicio-imagem">
 
+            <svg class="cena" viewBox="0 0 490 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+
+                <!-- nuvem -->
+                <g class="nuvem">
+                    <ellipse cx="330" cy="72" rx="34" ry="16"/>
+                    <ellipse cx="305" cy="78" rx="22" ry="12"/>
+                    <ellipse cx="358" cy="79" rx="24" ry="11"/>
+                </g>
+
+                <!-- chão e caminho até à porta -->
+                <rect class="chao" x="0" y="452" width="490" height="68"/>
+                <polygon class="caminho" points="128,452 164,452 182,520 110,520"/>
+
+                <!-- casa -->
+                <g class="casa">
+                    <rect class="chamine" x="196" y="208" width="22" height="62"/>
+                    <rect class="parede" x="50" y="288" width="190" height="164"/>
+                    <polygon class="telhado" points="30,294 145,194 260,294"/>
+                    <!-- janelas (--luz = quando a luz acende) -->
+                    <circle class="janela" cx="145" cy="256" r="13" style="--luz: 1.3s"/>
+                    <rect class="janela" x="72" y="312" width="44" height="40" rx="3" style="--luz: 1.45s"/>
+                    <rect class="janela" x="174" y="312" width="44" height="40" rx="3" style="--luz: 1.6s"/>
+                    <rect class="janela" x="72" y="390" width="44" height="36" rx="3" style="--luz: 1.75s"/>
+                    <rect class="janela" x="174" y="390" width="44" height="36" rx="3" style="--luz: 1.9s"/>
+
+                    <!-- caixilhos das janelas -->
+                    <path class="caixilho" d="M94 312v40M72 332h44M196 312v40M174 332h44M94 390v36M196 390v36"/>
+
+                    <!-- porta -->
+                    <path class="porta" d="M126 452v-52a19 19 0 0 1 38 0v52z"/>
+                    <circle class="macaneta" cx="156" cy="428" r="2.5"/>
+
+                    <!-- arbustos -->
+                    <circle class="arbusto" cx="52" cy="448" r="18"/>
+                    <circle class="arbusto" cx="76" cy="452" r="12"/>
+                    <circle class="arbusto" cx="240" cy="448" r="16"/>
+                </g>
+
+            </svg>
+
+
+            <!-- Poste e placa com as informações da casa -->
+
+            <div class="poste"></div>
+
+            <div class="placa">
+                <p class="placa-topo">Arrenda-se</p>
+
+                <div class="placa-corpo">
+                    <b>Moradia T3</b>
+                    <p>Cascais · com jardim</p>
+
+                    <dl class="placa-dados">
+                        <div><dt>Renda</dt><dd>1 150 €/mês</dd></div>
+                        <div><dt>Área</dt><dd>120 m²</dd></div>
+                        <div><dt>Quartos</dt><dd>3</dd></div>
+                        <div><dt>Nota mínima</dt><dd>70</dd></div>
+                    </dl>
+
+                    <p class="placa-rodape">
+                        <img src="img/logo-icone.png" alt="">
+                        Veja na HomeTrust
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Cartão com a nota de quem está a ver a casa -->
+
+            <div class="cartao-candidatura">
+                <p>A sua fiabilidade</p>
+                <div class="cartao-pontos">
+                    <strong data-contar="85">85</strong>
+                    <span>pontos<br><em>Pode candidatar-se</em></span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Faixa com três números -->
+
+    <div class="faixa">
+        <div><strong>0 – 100</strong><span>pontos de fiabilidade por inquilino</span></div>
+        <div><strong>4 passos</strong><span>do registo até ao contrato</span></div>
+        <div><strong>1 só app</strong><span>anúncios, candidaturas e fiabilidade</span></div>
+    </div>
+
+
+    <!-- =================================================
+         4. COMO FUNCIONA (separadores)
+    ================================================== -->
+
+    <section id="como-funciona" class="bloco">
+
+        <div class="bloco-cabecalho">
+            <h2>Como funciona</h2>
             <p>
-              Os passos são diferentes para quem procura casa e para quem a
-              arrenda.
+                Do anúncio à decisão, tudo dentro da aplicação. Os passos são
+                diferentes para quem procura casa e para quem a arrenda.
+                Escolha o seu caso.
             </p>
-          </div>
-
-          <div class="how-grid">
-            <!-- ---------------------------------
-                 4.1 INQUILINOS
-            ---------------------------------- -->
-
-            <div class="how-card">
-              <h3>
-                <svg
-                  class="title-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="9" cy="7" r="3.5" />
-                  <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
-                  <path d="M16 4.5a3.5 3.5 0 0 1 0 5.5" />
-                  <path d="M18 14.8c2 .8 3.2 2.5 3.2 5.2" />
-                </svg>
-                Para inquilinos
-              </h3>
-
-              <ol class="steps">
-                <li>
-                  <span class="step-number">1</span>
-
-                  <div class="step-content">
-                    <b> Descarregue a aplicação e crie conta </b>
-
-                    <p>Basta um email e uma palavra-passe.</p>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="step-number">2</span>
-
-                  <div class="step-content">
-                    <b> Complete o perfil de inquilino </b>
-
-                    <p>
-                      Entregue os documentos e autorize a consulta dos dados.
-                    </p>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="step-number">3</span>
-
-                  <div class="step-content">
-                    <b> Pesquise e candidate-se </b>
-
-                    <p>Filtre por cidade, tipologia e renda máxima.</p>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="step-number">4</span>
-
-                  <div class="step-content">
-                    <b> Acompanhe a candidatura </b>
-
-                    <p>Veja o estado e fale com o senhorio por mensagem.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-
-            <!-- ---------------------------------
-                 4.2 SENHORIOS
-            ---------------------------------- -->
-
-            <div class="how-card">
-              <h3>
-                <svg
-                  class="title-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 11 12 3l9 8" />
-                  <path d="M5 10v10h14V10" />
-                  <path d="M10 20v-5h4v5" />
-                </svg>
-                Para senhorios
-              </h3>
-
-              <ol class="steps">
-                <li>
-                  <span class="step-number">1</span>
-
-                  <div class="step-content">
-                    <b> Crie conta e publique o anúncio </b>
-
-                    <p>
-                      Fotografias, tipologia, área e renda num só formulário.
-                    </p>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="step-number">2</span>
-
-                  <div class="step-content">
-                    <b> Escolha um destaque, se quiser </b>
-
-                    <p>
-                      O anúncio sobe nas pesquisas durante o período escolhido.
-                    </p>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="step-number">3</span>
-
-                  <div class="step-content">
-                    <b> Receba candidaturas com pontuação </b>
-
-                    <p>
-                      Cada candidato chega com a fiabilidade e os documentos
-                      validados.
-                    </p>
-                  </div>
-                </li>
-
-                <li>
-                  <span class="step-number">4</span>
-
-                  <div class="step-content">
-                    <b> Decida e feche o contrato </b>
-
-                    <p>
-                      Pode contar com o nosso apoio administrativo para
-                      contratos e recibos.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
         </div>
-      </section>
 
-      <!-- =================================================
-     5. PONTUAÇÃO DE FIABILIDADE
-================================================== -->
 
-      <section class="block" id="fiabilidade">
-        <div class="container">
-          <div class="how-card reliability-card">
-            <h3>Como calculamos a pontuação de fiabilidade</h3>
+        <!-- Botões dos separadores -->
 
-            <p class="reliability-intro">
-              A pontuação vai de 0 a 100 pontos. Soma pontos pela taxa de
-              esforço, que é a renda a dividir pelo rendimento mensal líquido, e
-              pelos documentos entregues.
-            </p>
-
-            <!-- TABELAS -->
-
-            <div class="reliability-tables">
-              <!-- TAXA DE ESFORÇO -->
-
-              <div>
-                <h4>Taxa de esforço</h4>
-
-                <table class="reliability-table">
-                  <thead>
-                    <tr>
-                      <th>Taxa de esforço</th>
-                      <th>Pontos</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    <tr>
-                      <td>Até 30%</td>
-                      <td>50</td>
-                    </tr>
-
-                    <tr>
-                      <td>Mais de 30% até 35%</td>
-                      <td>40</td>
-                    </tr>
-
-                    <tr>
-                      <td>Mais de 35% até 40%</td>
-                      <td>25</td>
-                    </tr>
-
-                    <tr>
-                      <td>Acima de 40%</td>
-                      <td>10</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- DOCUMENTOS -->
-
-              <div>
-                <h4>Documentos entregues</h4>
-
-                <table class="reliability-table">
-                  <thead>
-                    <tr>
-                      <th>Documento</th>
-                      <th>Pontos</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    <tr>
-                      <td>Últimos 3 recibos de vencimento</td>
-                      <td>15</td>
-                    </tr>
-
-                    <tr>
-                      <td>Contrato de trabalho</td>
-                      <td>15</td>
-                    </tr>
-
-                    <tr>
-                      <td>Nota de liquidação de IRS</td>
-                      <td>10</td>
-                    </tr>
-
-                    <tr>
-                      <td>Fiador</td>
-                      <td>10</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- CLASSIFICAÇÃO -->
-
-            <h4 class="reliability-title">Níveis de fiabilidade</h4>
-
-            <div class="reliability-levels">
-              <div class="level level-high">
-                <b>Fiabilidade alta</b>
-
-                <span>75 a 100 pontos</span>
-              </div>
-
-              <div class="level level-medium">
-                <b>Fiabilidade média</b>
-
-                <span>50 a 74 pontos</span>
-              </div>
-
-              <div class="level level-low">
-                <b>Fiabilidade baixa</b>
-
-                <span>Abaixo de 50 pontos</span>
-              </div>
-            </div>
-
-            <!-- NOTA -->
-
-            <div class="reliability-note">
-              <b>Nota importante:</b>
-
-              Critérios de exemplo, a confirmar na versão final da aplicação. O
-              tratamento dos dados do inquilino exige o seu consentimento e o
-              cumprimento da legislação aplicável em matéria de proteção de
-              dados.
-            </div>
-          </div>
+        <div class="separadores" role="tablist">
+            <button type="button" class="separador ativo" role="tab" aria-selected="true" data-painel="painel-inquilinos">
+                <svg class="icone"><use href="#ic-pessoas"/></svg>
+                Sou inquilino
+            </button>
+            <button type="button" class="separador" role="tab" aria-selected="false" data-painel="painel-senhorios">
+                <svg class="icone"><use href="#ic-casa"/></svg>
+                Sou senhorio
+            </button>
         </div>
-      </section>
 
-      <!-- =================================================
-     6. DESTAQUES
-================================================== -->
 
-      <section class="block" id="destaques">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Destaques</p>
+        <!-- Painel: inquilinos -->
 
-            <h2>Uma experiência de arrendamento mais completa.</h2>
+        <ol class="linha-passos" id="painel-inquilinos" role="tabpanel">
+            <li>
+                <span class="passo-num">1</span>
+                <b>Descarregue a aplicação e crie conta</b>
+                <p>Basta um email e uma palavra-passe.</p>
+            </li>
+            <li>
+                <span class="passo-num">2</span>
+                <b>Complete o perfil de inquilino</b>
+                <p>Entregue os documentos e autorize a consulta dos dados.</p>
+            </li>
+            <li>
+                <span class="passo-num">3</span>
+                <b>Pesquise e candidate-se</b>
+                <p>Filtre por cidade, tipologia e renda máxima.</p>
+            </li>
+            <li>
+                <span class="passo-num">4</span>
+                <b>Acompanhe a candidatura</b>
+                <p>Veja em que estado está e a resposta do senhorio.</p>
+            </li>
+        </ol>
 
-            <p>Conheça algumas das vantagens da aplicação.</p>
-          </div>
 
-          <div class="highlight-grid">
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
-                </svg>
-              </div>
+        <!-- Painel: senhorios -->
 
-              <h3>Mais transparência</h3>
+        <ol class="linha-passos" id="painel-senhorios" role="tabpanel" hidden>
+            <li>
+                <span class="passo-num">1</span>
+                <b>Crie conta e publique o anúncio</b>
+                <p>Fotografias, tipologia, área e renda num só formulário.</p>
+            </li>
+            <li>
+                <span class="passo-num">2</span>
+                <b>Escolha um destaque, se quiser</b>
+                <p>O anúncio sobe nas pesquisas durante o período escolhido.</p>
+            </li>
+            <li>
+                <span class="passo-num">3</span>
+                <b>Receba candidaturas com pontuação</b>
+                <p>Cada candidato chega com a fiabilidade e os documentos validados.</p>
+            </li>
+            <li>
+                <span class="passo-num">4</span>
+                <b>Decida e feche o contrato</b>
+                <p>Pode contar com o nosso apoio para contratos e recibos.</p>
+            </li>
+        </ol>
 
-              <p>
-                Informação organizada para ajudar senhorios e inquilinos ao
-                longo do processo.
-              </p>
-            </article>
+    </section>
 
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
 
-              <h3>Mais confiança</h3>
+    <!-- =================================================
+         5. PONTUAÇÃO DE FIABILIDADE
+    ================================================== -->
 
-              <p>
-                Perfis, documentos e pontuação de fiabilidade para apoiar a
-                avaliação das candidaturas.
-              </p>
-            </article>
+    <section id="fiabilidade" class="bloco">
 
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 4h7v7H4z" />
-                  <path d="M13 4h7v7h-7z" />
-                  <path d="M4 13h7v7H4z" />
-                  <path d="M13 13h7v7h-7z" />
-                </svg>
-              </div>
-
-              <h3>Tudo num só lugar</h3>
-
-              <p>
-                Anúncios, candidaturas e mensagens centralizados na aplicação.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================
-      7. FUNCIONALIDADES
-================================================= -->
-
-      <section class="block" id="funcionalidades">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Funcionalidades</p>
-
-            <h2>Tudo o que precisa para arrendar com confiança.</h2>
-
+        <div class="bloco-cabecalho">
+            <h2>Pontuação de fiabilidade</h2>
             <p>
-              As ferramentas que encontra dentro da aplicação HomeTrust.
+                O inquilino fotografa os documentos dentro da aplicação. A
+                HomeTrust analisa-os e atribui uma nota de 0 a 100, que o
+                senhorio vê em cada candidatura.
             </p>
-          </div>
-
-          <div class="highlight-grid">
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-              </div>
-
-              <h3>Pesquisa de imóveis</h3>
-
-              <p>
-                Filtre por cidade, tipologia, área e renda máxima para
-                encontrar a casa certa.
-              </p>
-            </article>
-
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M22 2 11 13" />
-                  <path d="M22 2 15 22l-4-9-9-4z" />
-                </svg>
-              </div>
-
-              <h3>Candidaturas simples</h3>
-
-              <p>
-                Candidate-se com o perfil já preenchido e acompanhe o estado
-                de cada candidatura.
-              </p>
-            </article>
-
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-              </div>
-
-              <h3>Mensagens diretas</h3>
-
-              <p>
-                Converse com senhorios e inquilinos sem sair da aplicação.
-              </p>
-            </article>
-
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M14 3H6v18h12V7z" />
-                  <path d="M14 3v4h4" />
-                  <path d="M9 13h6M9 17h6" />
-                </svg>
-              </div>
-
-              <h3>Documentos validados</h3>
-
-              <p>
-                Envie os seus documentos uma vez e autorize a consulta para
-                cada candidatura.
-              </p>
-            </article>
-
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-
-              <h3>Pontuação de fiabilidade</h3>
-
-              <p>
-                Veja como é avaliada cada candidatura e melhore a sua pontuação
-                ao longo do tempo.
-              </p>
-            </article>
-
-            <article class="highlight-card">
-              <div class="card-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 4h7v7H4z" />
-                  <path d="M13 4h7v7h-7z" />
-                  <path d="M4 13h7v7H4z" />
-                  <path d="M13 13h7v7h-7z" />
-                </svg>
-              </div>
-
-              <h3>Gestão de anúncios</h3>
-
-              <p>
-                Publique e edite anúncios, escolha destaques e receba
-                candidaturas num só painel.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-<!-- =================================================
-     8. SERVIÇOS
-================================================== -->
-
-<section class="block" id="servicos">
-
-    <div class="container">
-
-
-        <div class="section-head">
-
-            <p class="eyebrow">Serviços</p>
-
-            <h2>
-                Soluções para senhorios e inquilinos.
-            </h2>
-
-            <p>
-                A HomeTrust reúne ferramentas e serviços
-                para facilitar o arrendamento.
-            </p>
-
         </div>
 
 
+        <div class="fiabilidade">
 
-        <div class="service-grid">
+            <!-- LADO ESQUERDO: OS TRÊS PASSOS -->
+
+            <ol class="passos-nota">
+                <li>
+                    <span class="passo-num">1</span>
+                    <div>
+                        <b>Fotografe os documentos</b>
+                        <p>
+                            Na aplicação, escolha o documento e tire uma fotografia
+                            com a câmara do telemóvel. Não é preciso digitalizar nada.
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <span class="passo-num">2</span>
+                    <div>
+                        <b>A aplicação analisa</b>
+                        <p>
+                            A HomeTrust lê os documentos e confirma os dados. O
+                            rendimento serve para calcular a taxa de esforço.
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <span class="passo-num">3</span>
+                    <div>
+                        <b>Recebe a sua nota</b>
+                        <p>
+                            A nota aparece no seu perfil e vai junto com cada
+                            candidatura. Quantos mais documentos entregar, mais
+                            pontos pode ter.
+                        </p>
+                    </div>
+                </li>
+            </ol>
 
 
-            <article class="service-card">
+            <!-- LADO DIREITO: ECRÃ DOS DOCUMENTOS NA APLICAÇÃO -->
 
-                <div class="card-icon card-icon-soft">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg>
+            <div class="tel-documentos" role="img" aria-label="Ecrã da aplicação com os documentos fotografados e a nota de fiabilidade de 60 em 100.">
+
+                <div class="tel-topo"><span>9:41</span><i></i><span>100%</span></div>
+
+                <p class="docs-titulo">Os meus documentos</p>
+
+                <ul class="docs-lista">
+                    <li>
+                        <span class="docs-foto"></span>
+                        <div><b>Recibos de vencimento</b><small>3 fotografias</small></div>
+                        <em class="estado ok">Verificado</em>
+                    </li>
+                    <li>
+                        <span class="docs-foto"></span>
+                        <div><b>Contrato de trabalho</b><small>2 fotografias</small></div>
+                        <em class="estado ok">Verificado</em>
+                    </li>
+                    <li>
+                        <span class="docs-foto"></span>
+                        <div><b>Nota de liquidação de IRS</b><small>1 fotografia</small></div>
+                        <em class="estado espera">A analisar</em>
+                    </li>
+                </ul>
+
+                <div class="docs-nota">
+                    <div>
+                        <small>A sua nota</small>
+                        <strong data-contar="60">60<span>/100</span></strong>
+                    </div>
+                    <p>Fiabilidade <b>média</b><br>Com o IRS sobe para 75.</p>
                 </div>
 
-                <p class="service-number">01 / PLATAFORMA</p>
+            </div>
 
+        </div>
+
+
+        <!-- CRITÉRIOS QUE A APLICAÇÃO USA PARA DAR A NOTA -->
+
+        <h3 class="criterios-titulo">Critérios que a aplicação usa</h3>
+
+        <div class="criterios">
+
+            <table class="tabela">
+                <caption>Taxa de esforço</caption>
+                <thead>
+                    <tr><th>Renda / rendimento</th><th>Pontos</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Até 30%</td><td>50</td></tr>
+                    <tr><td>Mais de 30% até 35%</td><td>40</td></tr>
+                    <tr><td>Mais de 35% até 40%</td><td>25</td></tr>
+                    <tr><td>Acima de 40%</td><td>10</td></tr>
+                </tbody>
+            </table>
+
+            <table class="tabela">
+                <caption>Documentos entregues</caption>
+                <thead>
+                    <tr><th>Documento</th><th>Pontos</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Últimos 3 recibos de vencimento</td><td>20</td></tr>
+                    <tr><td>Contrato de trabalho</td><td>15</td></tr>
+                    <tr><td>Nota de liquidação de IRS</td><td>15</td></tr>
+                </tbody>
+            </table>
+
+            <div class="niveis">
+                <div class="nivel nivel-alta"><b>Alta</b> 75 a 100</div>
+                <div class="nivel nivel-media"><b>Média</b> 50 a 74</div>
+                <div class="nivel nivel-baixa"><b>Baixa</b> abaixo de 50</div>
+            </div>
+
+        </div>
+
+        <p class="nota">
+            <b>Nota:</b> critérios de exemplo, a confirmar na versão final da aplicação.
+            O tratamento dos dados do inquilino exige o seu consentimento e o
+            cumprimento da legislação de proteção de dados.
+        </p>
+
+    </section>
+
+  <!-- =================================================
+         6. Destaques
+    ================================================== -->
+    
+            <!-- Destaques: três frases lado a lado -->
+
+        <div class="destaques">
+            <div>
+                <svg class="icone"><use href="#ic-olho"/></svg>
+                <h3>Mais transparência</h3>
+                <p>Informação organizada para ajudar senhorios e inquilinos ao longo do processo.</p>
+            </div>
+            <div>
+                <svg class="icone"><use href="#ic-escudo"/></svg>
+                <h3>Mais confiança</h3>
+                <p>Perfis, documentos e pontuação de fiabilidade para avaliar as candidaturas.</p>
+            </div>
+            <div>
+                <svg class="icone"><use href="#ic-grelha"/></svg>
+                <h3>Tudo num só lugar</h3>
+                <p>Anúncios, candidaturas e documentos centralizados na aplicação.</p>
+            </div>
+        </div>
+
+
+        <!-- Cada cartão diz se é uma funcionalidade da aplicação ou um serviço -->
+
+    <!-- =================================================
+         6. FUNCIONALIDADES E SERVIÇOS
+    ================================================== -->
+
+    <section id="funcionalidades" class="bloco">
+        
+       <div class="bloco-cabecalho">
+            <h2>Funcionalidades e serviços</h2>
+            <p>
+                Tudo o que precisa para arrendar com confiança: as ferramentas
+                que encontra na aplicação e os serviços que a HomeTrust presta
+                a senhorios e inquilinos.
+            </p>
+        </div>
+
+        <ul class="funcoes">
+            <li>
+                <svg class="icone"><use href="#ic-lupa"/></svg>
+                <small>Na aplicação</small>
+                <h3>Pesquisa de imóveis</h3>
+                <p>Filtre por cidade, tipologia, área e renda máxima.</p>
+            </li>
+            <li>
+                <svg class="icone"><use href="#ic-enviar"/></svg>
+                <small>Na aplicação</small>
+                <h3>Candidaturas simples</h3>
+                <p>Candidate-se com o perfil já preenchido e acompanhe o estado.</p>
+            </li>
+            <li>
+                <svg class="icone"><use href="#ic-estrela"/></svg>
+                <small>Na aplicação</small>
+                <h3>Destaques dos anúncios</h3>
+                <p>O senhorio destaca o anúncio e ele sobe nas pesquisas.</p>
+            </li>
+            <li>
+                <svg class="icone"><use href="#ic-documento"/></svg>
+                <small>Na aplicação</small>
+                <h3>Documentos por fotografia</h3>
+                <p>Fotografe os documentos uma vez e use-os em todas as candidaturas.</p>
+            </li>
+            <li>
+                <svg class="icone"><use href="#ic-escudo"/></svg>
+                <small>Na aplicação</small>
+                <h3>Pontuação de fiabilidade</h3>
+                <p>A aplicação dá a nota e mostra como a pode melhorar.</p>
+            </li>
+            <li class="servico">
+                <svg class="icone"><use href="#ic-grelha"/></svg>
+                <small>Serviço</small>
                 <h3>Gestão de anúncios</h3>
-
-                <p>
-                    Publicação e gestão de anúncios de imóveis
-                    através da aplicação.
-                </p>
-
-            </article>
-
-
-
-            <article class="service-card">
-
-                <div class="card-icon card-icon-soft">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 1 1-4-6.9"/><path d="M21 4v5h-5"/></svg>
-                </div>
-
-                <p class="service-number">02 / CANDIDATURAS</p>
-
+                <p>Publicação, edição e destaque dos anúncios de imóveis.</p>
+            </li>
+            <li class="servico">
+                <svg class="icone"><use href="#ic-acompanhar"/></svg>
+                <small>Serviço</small>
                 <h3>Acompanhamento</h3>
-
-                <p>
-                    Organização das candidaturas e comunicação
-                    entre as partes.
-                </p>
-
-            </article>
-
-
-
-            <article class="service-card">
-
-                <div class="card-icon card-icon-soft">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
-                </div>
-
-                <p class="service-number">03 / ADMINISTRAÇÃO</p>
-
+                <p>Organização das candidaturas e do estado de cada uma.</p>
+            </li>
+            <li class="servico">
+                <svg class="icone"><use href="#ic-contrato"/></svg>
+                <small>Serviço</small>
                 <h3>Apoio administrativo</h3>
+                <p>Apoio com contratos e recibos de renda.</p>
+            </li>
+        </ul>
 
-                <p>
-                    Apoio administrativo relacionado com
-                    contratos e recibos.
-                </p>
+    </section>
 
-            </article>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =================================================
-     9. PLANOS
-================================================== -->
-
-<section class="block" id="planos">
-
-    <div class="container">
-
-
-        <div class="section-head">
-
-            <p class="eyebrow">Planos</p>
-
-            <h2>
-                Escolha a solução adequada.
-            </h2>
-
-            <p>
-                Conheça as opções disponíveis na HomeTrust.
-            </p>
-
-        </div>
-
-
-
-        <div class="plans-grid">
-
-
-            <!-- PLANO 1 -->
-
-            <article class="plan-card">
-
-                <h3>Básico</h3>
-
-                <p>
-                    Para começar a utilizar a plataforma.
-                </p>
-
-                <div class="plan-price">
-                    A definir
-                </div>
-
-
-                <ul class="plan-features">
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Criação de conta</li>
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Perfil de utilizador</li>
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Pesquisa de imóveis</li>
-
-                </ul>
-
-
-                <a href="#contactos" class="plan-btn" data-assunto="Plano Básico">
-                    Saber mais
-                </a>
-
-            </article>
-
-
-
-            <!-- PLANO 2 -->
-
-            <article class="plan-card plan-featured">
-
-
-                <span class="plan-badge">
-                    Mais escolhido
-                </span>
-
-
-                <h3>Premium</h3>
-
-                <p>
-                    Para quem pretende mais funcionalidades.
-                </p>
-
-                <div class="plan-price">
-                    A definir
-                </div>
-
-
-                <ul class="plan-features">
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Funcionalidades do plano básico</li>
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Opções de destaque</li>
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Mais ferramentas de gestão</li>
-
-                </ul>
-
-
-                <a href="#contactos" class="plan-btn" data-assunto="Plano Premium">
-                    Saber mais
-                </a>
-
-            </article>
-
-
-
-            <!-- PLANO 3 -->
-
-            <article class="plan-card">
-
-                <h3>Personalizado</h3>
-
-                <p>
-                    Uma solução adaptada às suas necessidades.
-                </p>
-
-                <div class="plan-price">
-                    Sob consulta
-                </div>
-
-
-                <ul class="plan-features">
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Soluções personalizadas</li>
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Apoio administrativo</li>
-
-                    <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Serviços adicionais</li>
-
-                </ul>
-
-
-                <a href="#contactos" class="plan-btn" data-assunto="Plano Personalizado">
-                    Contactar
-                </a>
-
-            </article>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =================================================
-     10. CONTACTOS
-================================================== -->
-
-<section class="block" id="contactos">
-
-    <div class="container">
-
-
-        <div class="contact-card">
-
-
-            <!-- LADO ESCURO: INFORMAÇÕES DE CONTACTO -->
-
-            <div class="contact-info">
-
-                <p class="eyebrow">Contactos</p>
-
-                <h2>
-                    Precisa de ajuda?
-                </h2>
-
-                <p class="contact-intro">
-                    Dúvidas sobre a aplicação, os planos ou a
-                    pontuação de fiabilidade? A nossa equipa
-                    está pronta para ajudar senhorios e inquilinos.
-                </p>
-
-
-                <ul class="contact-list">
-
-                    <!-- Substituir pelo email verdadeiro -->
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Email</span>
-                            <a href="mailto:geral@domyra.pt">geral@domyra.pt</a>
-                        </div>
-                    </li>
-
-                    <!-- Substituir pelo número verdadeiro -->
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Telefone</span>
-                            <a href="tel:+351217690101">+351 217 690 101</a>
-                        </div>
-                    </li>
-
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Horário</span>
-                            <span>Segunda a sexta, 9h00 – 18h00</span>
-                        </div>
-                    </li>
-
-                    <li>
-                        <span class="contact-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
-                        </span>
-                        <div>
-                            <span class="contact-label">Uma solução</span>
-                            <a href="empresa.html">DOMYRA · Programação e informática</a>
-                        </div>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-
-            <!-- LADO BRANCO: FORMULÁRIO -->
-
-            <form class="contact-form" data-email="geral@domyra.pt" novalidate>
-
-                <div class="form-row">
-
-                    <label class="form-field">
-                        <span>Nome</span>
-                        <input type="text" name="nome" placeholder="O seu nome" autocomplete="name" required>
-                    </label>
-
-                    <label class="form-field">
-                        <span>Email</span>
-                        <input type="email" name="email" placeholder="nome@exemplo.pt" autocomplete="email" required>
-                    </label>
-
-                </div>
-
-
-                <div class="form-row">
-
-                    <label class="form-field">
-                        <span>Sou</span>
-                        <select name="perfil">
-                            <option value="Inquilino">Inquilino</option>
-                            <option value="Senhorio">Senhorio</option>
-                            <option value="Outro">Outro</option>
-                        </select>
-                    </label>
-
-                    <label class="form-field">
-                        <span>Assunto</span>
-                        <select name="assunto" required>
-                            <option value="Dúvida sobre a aplicação">Dúvida sobre a aplicação</option>
-                            <option value="Plano Básico">Plano Básico</option>
-                            <option value="Plano Premium">Plano Premium</option>
-                            <option value="Plano Personalizado">Plano Personalizado</option>
-                            <option value="Pontuação de fiabilidade">Pontuação de fiabilidade</option>
-                            <option value="Outro assunto">Outro assunto</option>
-                        </select>
-                    </label>
-
-                </div>
-
-
-                <label class="form-field">
-                    <span>Mensagem</span>
-                    <textarea name="mensagem" rows="5" placeholder="Escreva aqui a sua mensagem..." required></textarea>
-                </label>
-
-
-                <button type="submit" class="btn-primary contact-submit">
-                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-                    Enviar mensagem
-                </button>
-
-                <p class="form-status" role="status" aria-live="polite"></p>
-
-            </form>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-    </main>
 
     <!-- =================================================
-     7. RODAPÉ
+         7. PLANOS (tabela de comparação)
+    ================================================== -->
+
+    <section id="planos" class="bloco">
+
+        <div class="bloco-cabecalho">
+            <h2>Planos para senhorios</h2>
+            <p>
+                Quem paga são os senhorios que publicam casas. Comece grátis e
+                mude de plano quando quiser: quanto mais casas tiver para
+                arrendar, mais compensa subscrever.
+            </p>
+        </div>
+
+        <!-- Faixa para os inquilinos: para eles a aplicação é sempre grátis -->
+        <div class="faixa-inquilino">
+            <svg class="icone"><use href="#ic-pessoas"/></svg>
+            <p>
+                <b>É inquilino? Não paga nada.</b>
+                Pesquisar casas, candidatar-se e receber a nota de
+                fiabilidade é sempre grátis.
+            </p>
+            <span class="faixa-preco">0 €</span>
+        </div>
+
+        <!-- Valores por mês. A percentagem e o limite de casas do Básico ainda não estão definidos. -->
+        <table class="planos">
+            <thead>
+                <tr>
+                    <th class="planos-para">
+                        <svg class="icone"><use href="#ic-casa"/></svg>
+                        Para senhorios
+                    </th>
+                    <th>
+                        Básico
+                        <small>Grátis. Só paga quando arrenda.</small>
+                    </th>
+                    <th class="plano-destaque">
+                        <span class="selo">Mais escolhido</span>
+                        Plus
+                        <small>Casas ilimitadas e destaques incluídos.</small>
+                    </th>
+                    <th>
+                        Premium
+                        <small>Sem percentagem e com mais destaques.</small>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Preço</td>
+                    <td class="preco">0 €<span>/mês</span></td>
+                    <td class="preco plano-destaque">29,99 €<span>/mês</span></td>
+                    <td class="preco">59,99 €<span>/mês</span></td>
+                </tr>
+                <tr>
+                    <td>Percentagem sobre cada arrendamento</td>
+                    <td>Paga</td>
+                    <td class="plano-destaque">Paga</td>
+                    <td><b class="vantagem">Não paga</b></td>
+                </tr>
+                <tr>
+                    <td>Casas para arrendar</td>
+                    <td>Número limitado</td>
+                    <td class="plano-destaque"><b class="vantagem">Ilimitadas</b></td>
+                    <td><b class="vantagem">Ilimitadas</b></td>
+                </tr>
+                <tr>
+                    <td>Destaques dos anúncios</td>
+                    <td>Pagos à parte</td>
+                    <td class="plano-destaque">
+                        <b class="vantagem">2 grátis por mês</b>
+                        <small>+ 1 de oferta ao subscrever</small>
+                    </td>
+                    <td><b class="vantagem">8 grátis por mês</b></td>
+                </tr>
+                <tr>
+                    <td>Ver a nota de fiabilidade dos candidatos</td>
+                    <td><svg class="icone sim"><use href="#ic-visto"/></svg></td>
+                    <td class="plano-destaque"><svg class="icone sim"><use href="#ic-visto"/></svg></td>
+                    <td><svg class="icone sim"><use href="#ic-visto"/></svg></td>
+                </tr>
+                <tr>
+                    <td>Publicar anúncios com fotografias</td>
+                    <td><svg class="icone sim"><use href="#ic-visto"/></svg></td>
+                    <td class="plano-destaque"><svg class="icone sim"><use href="#ic-visto"/></svg></td>
+                    <td><svg class="icone sim"><use href="#ic-visto"/></svg></td>
+                </tr>
+                <tr class="linha-botoes">
+                    <td></td>
+                    <td><a href="mailto:geral@domyra.pt?subject=Plano%20B%C3%A1sico" class="botao botao-linha">Começar grátis</a></td>
+                    <td class="plano-destaque"><a href="mailto:geral@domyra.pt?subject=Plano%20Plus" class="botao botao-escuro">Subscrever o Plus</a></td>
+                    <td><a href="mailto:geral@domyra.pt?subject=Plano%20Premium" class="botao botao-linha">Subscrever o Premium</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="nota">
+            Preços por mês. Pode mudar de plano ou cancelar quando quiser.
+            Os destaques fazem o anúncio subir nas pesquisas.
+        </p>
+
+    </section>
+
+
+</main>
+
+
+<!-- =================================================
+     9. RODAPÉ (com os contactos)
 ================================================== -->
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <!-- PARTE DE CIMA: MARCA + COLUNAS -->
+<footer class="rodape" id="contactos">
 
-        <div class="footer-top">
-          <!-- MARCA -->
+    <div class="rodape-dentro">
 
-          <div class="footer-brand">
-            <a href="#topo" class="footer-logo">
-              <img
-                src="Logotipo%20-%20HomeTrust%20-%20Sem%20fundo.png"
-                alt="Logótipo HomeTrust"
-              />
-              <span>HomeTrust</span>
-            </a>
+        <div class="rodape-cima">
 
-            <p>
-              A plataforma de arrendamento que junta senhorios e inquilinos com
-              mais transparência e confiança.
-            </p>
-
-            <!-- Substituir "#" pelos links verdadeiros das redes sociais -->
-            <div class="footer-social">
-              <a href="#" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-              </a>
-
-              <a href="#" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-              </a>
-
-              <a href="#" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              </a>
+            <!-- MARCA -->
+            <div class="rodape-marca">
+                <a href="index.html" class="logo logo-branco">
+                    <img src="img/logo-icone-branco.png" alt="Logótipo HomeTrust">
+                    <span>Home<b>Trust</b></span>
+                </a>
+                <p>
+                    A plataforma de arrendamento que junta senhorios e
+                    inquilinos com mais transparência e confiança.
+                </p>
             </div>
-          </div>
 
-          <!-- COLUNA: APLICAÇÃO -->
+            <!-- COLUNA: APLICAÇÃO -->
+            <div class="rodape-coluna">
+                <h4>Aplicação</h4>
+                <ul>
+                    <li><a href="#como-funciona">Como funciona</a></li>
+                    <li><a href="#fiabilidade">Fiabilidade</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades e serviços</a></li>
+                    <li><a href="#planos">Planos</a></li>
+                </ul>
+            </div>
 
-          <div class="footer-col">
-            <h4>Aplicação</h4>
+            <!-- COLUNA: EMPRESA -->
+            <div class="rodape-coluna">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="empresa.html">Sobre a DOMYRA</a></li>
+                    <li><a href="empresa.html#equipa">Equipa</a></li>
+                </ul>
+            </div>
 
-            <ul>
-              <li><a href="#como-funciona">Como funciona</a></li>
-              <li><a href="#fiabilidade">Fiabilidade</a></li>
-              <li><a href="#funcionalidades">Funcionalidades</a></li>
-              <li><a href="#planos">Planos</a></li>
-            </ul>
-          </div>
+            <!-- COLUNA: CONTACTOS -->
+            <div class="rodape-coluna">
+                <h4>Contactos</h4>
+                <ul class="rodape-contactos">
+                    <!-- Substituir pelo email verdadeiro -->
+                    <li><svg class="icone"><use href="#ic-email"/></svg><a href="mailto:geral@domyra.pt">geral@domyra.pt</a></li>
+                    <!-- Substituir pelo número verdadeiro -->
+                    <li><svg class="icone"><use href="#ic-telefone"/></svg><a href="tel:+351217690101">+351 217 690 101</a></li>
+                    <li><svg class="icone"><use href="#ic-relogio"/></svg><span>Seg. a sex., 9h00 – 18h00</span></li>
+                </ul>
+            </div>
 
-          <!-- COLUNA: EMPRESA -->
-
-          <div class="footer-col">
-            <h4>Empresa</h4>
-
-            <ul>
-              <li><a href="empresa.html">Sobre a DOMYRA</a></li>
-              <li><a href="#servicos">Serviços</a></li>
-              <li><a href="#contactos">Contactos</a></li>
-            </ul>
-          </div>
-
-          <!-- COLUNA: CONTACTOS -->
-
-          <div class="footer-col">
-            <h4>Contactos</h4>
-
-            <ul class="footer-contacts">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                <a href="mailto:geral@domyra.pt">geral@domyra.pt</a>
-              </li>
-
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-                <a href="tel:+351217690101">+351 217 690 101</a>
-              </li>
-
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span>Seg. a sex., 9h00 – 18h00</span>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <!-- PARTE DE BAIXO: DIREITOS + VOLTAR AO TOPO -->
-
-        <div class="footer-bottom">
-          <p>© 2026 HomeTrust · Uma solução <a href="empresa.html">DOMYRA</a></p>
-
-          <div class="footer-legal-links">
-            <span>Privacidade</span>
-            <span>Termos</span>
-            <span>Cookies</span>
-          </div>
-
-          <a href="#topo" class="footer-to-top" aria-label="Voltar ao topo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-          </a>
+        <div class="rodape-baixo">
+            <p>© 2026 HomeTrust · Uma solução <a href="empresa.html">DOMYRA</a></p>
+            <p class="rodape-links"><span>Privacidade</span><span>Termos</span><span>Cookies</span></p>
+            <a href="#inicio" class="rodape-topo">Voltar ao topo ↑</a>
         </div>
-      </div>
-    </footer>
 
-    <script>
-      /* Animações de entrada ao fazer scroll */
+    </div>
 
-      const revealSelectors = [
-        ".section-head",
-        ".callout",
-        ".facts article",
-        ".how-card",
-        ".highlight-card",
-        ".service-card",
-        ".plan-card",
-        ".contact-card",
-        ".level",
-        ".reliability-tables > div",
-      ];
+</footer>
 
-      const revealElements = document.querySelectorAll(
-        revealSelectors.join(", "),
-      );
 
-      revealElements.forEach(function (element) {
-        element.classList.add("reveal");
-      });
+<script src="js/script.js"></script>
 
-      const observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 },
-      );
-
-      revealElements.forEach(function (element) {
-        observer.observe(element);
-      });
-
-      /* Escalonamento entre cartões da mesma grelha */
-
-      document
-        .querySelectorAll(
-          ".facts, .how-grid, .highlight-grid, .service-grid, .plans-grid, .reliability-levels",
-        )
-        .forEach(function (grid) {
-          grid.classList.add("reveal-group");
-        });
-    </script>
-
-    <script src="contactos.js"></script>
-  </body>
+</body>
 </html>
