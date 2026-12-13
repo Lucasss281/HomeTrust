@@ -1,0 +1,397 @@
+/* =====================================================
+   TELEMÓVEL (usado no index.html e no app.html)
+   1. Moldura e ecrã
+   2. Peças usadas em vários ecrãs
+   3. Lista de documentos
+   4. Barra de navegação
+   5. Telemóvel da secção Fiabilidade (index.html)
+===================================================== */
+
+
+/* =====================================================
+   1. MOLDURA E ECRÃ
+===================================================== */
+
+.telemovel {
+    position: relative;
+    width: 368px;
+    height: clamp(640px, calc(100vh - 168px), 764px);   /* adapta-se à altura da janela */
+    padding: 11px;
+    border-radius: 60px;
+    background: #05090C;
+    box-shadow:
+        inset 0 0 0 2px #7C8E98,
+        inset 0 0 0 4px #1B262D,
+        0 40px 60px -20px rgba(0, 0, 0, 0.6);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* botões de lado */
+.telemovel::before,
+.telemovel::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: #7C8E98;
+}
+
+.telemovel::before { left: -3px; top: 150px; height: 56px; box-shadow: 0 70px #7C8E98; }
+.telemovel::after { right: -3px; top: 178px; height: 88px; }
+
+.vidro {
+    --app-fundo: #F3F6F5;
+    position: relative;
+    height: 100%;
+    border-radius: 49px;
+    background: var(--app-fundo);
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateZ(0);   /* prende aqui dentro o que tem position: fixed */
+}
+
+/* ilha da câmara */
+.vidro::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    z-index: 6;
+    width: 100px;
+    height: 28px;
+    margin-left: -50px;
+    border-radius: 14px;
+    background: #05090C;
+}
+
+/* traço do fundo do ecrã */
+.vidro::after {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    z-index: 8;
+    width: 120px;
+    height: 4px;
+    margin-left: -60px;
+    border-radius: 2px;
+    background: var(--escuro);
+    pointer-events: none;
+}
+
+.sistema {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+    padding: 0 26px 0 34px;
+    color: var(--escuro);
+    font-size: 15px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.sistema svg { width: 64px; height: 14px; fill: currentColor; }
+
+/* nos ecrãs escuros as horas ficam brancas */
+.barra-clara .sistema { color: #fff; }
+.vidro:has(.ecra-camara:not([hidden]))::after { background: #fff; }
+
+/* faixa que esconde o conteúdo quando passa por trás das horas */
+.fundo-sistema .sistema { background: var(--app-fundo); }
+
+.ecra {
+    position: absolute;
+    inset: 0;
+    padding: 62px 20px 112px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    animation: entrarEcra 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ecra[hidden] { display: none; }
+
+@keyframes entrarEcra {
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes surgir {
+    from { opacity: 0; }
+}
+
+
+/* =====================================================
+   2. PEÇAS USADAS EM VÁRIOS ECRÃS
+===================================================== */
+
+.vidro button { font-family: var(--fonte-texto); cursor: pointer; }
+.vidro p { margin: 0; }
+.vidro ul { list-style: none; margin: 0; padding: 0; }
+.vidro small { font-size: 13px; color: var(--texto-suave); }
+.vidro :focus-visible { outline-offset: 2px; }
+
+.titulo {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.6px;
+    text-wrap: balance;
+}
+
+.titulo[tabindex]:focus { outline: none; }   /* só recebe o foco para os leitores de ecrã */
+.vidro .titulo-topo { margin-bottom: 20px; }
+
+.local {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--texto-suave);
+}
+
+.local .icone { width: 16px; height: 16px; color: var(--acao); }
+
+.app-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--acao);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.app-botao:hover { background: var(--acao-hover); }
+.app-botao:active { transform: scale(0.97); }
+.app-botao:disabled { background: #DCE5E2; color: #556B76; cursor: not-allowed; transform: none; }
+.app-botao[hidden] { display: none; }
+.app-botao-largo { width: 100%; }
+
+.redondo {
+    position: absolute;
+    top: 56px;
+    left: 18px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--escuro);
+    box-shadow: 0 6px 16px rgba(11, 34, 48, 0.2);
+}
+
+.redondo .icone { transform: rotate(180deg); }   /* a seta do site aponta para a direita */
+
+
+/* =====================================================
+   3. LISTA DE DOCUMENTOS
+===================================================== */
+
+.papeis li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding: 14px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(11, 34, 48, 0.05);
+}
+
+.papeis div { flex: 1; min-width: 0; }
+.papeis b { display: block; line-height: 1.25; }
+
+/* miniatura do documento: cabeçalho de cor e linhas de texto */
+.papel {
+    --cor: #1E9C8A;
+    flex-shrink: 0;
+    width: 44px;
+    height: 56px;
+    border-radius: 7px;
+    background:
+        linear-gradient(var(--cor), var(--cor)) 7px 8px / 18px 5px no-repeat,
+        repeating-linear-gradient(#C9D6D2 0 2px, transparent 2px 7px) 7px 20px / 30px 28px no-repeat,
+        #F8FAF9;
+    box-shadow: inset 0 0 0 1px #DCE5E2, 3px 3px 0 #E6EDEB;
+}
+
+.papel-contrato { --cor: #2E78B8; }
+.papel-irs { --cor: #D9664A; }
+
+.certo {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    border-radius: 50%;
+    background: var(--acao);
+    color: #fff;
+    stroke-width: 3.5;
+}
+
+.papeis .em-falta { background: #FFF1C9; box-shadow: none; }
+.papeis .em-falta small { color: #6B4B00; }
+.papeis .em-falta .certo { display: none; }
+
+.papeis + .app-botao { margin-top: 10px; }
+
+.vidro .privado {
+    display: flex;
+    gap: 8px;
+    padding: 18px 6px 0;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.privado .icone { width: 18px; height: 18px; color: var(--acao); }
+
+
+/* =====================================================
+   4. BARRA DE NAVEGAÇÃO
+===================================================== */
+
+.barra {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 20px;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    padding: 7px;
+    border-radius: 32px;
+    background: var(--escuro);
+    box-shadow: 0 14px 28px rgba(11, 34, 48, 0.35);
+}
+
+.barra[hidden] { display: none; }
+
+.barra button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    min-width: 50px;
+    height: 50px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 25px;
+    background: none;
+    color: #B5C8D1;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.25s, color 0.25s;
+}
+
+.barra button:hover { color: #fff; }
+
+/* só o ecrã aberto mostra o nome; os outros guardam-no para os leitores de ecrã */
+.barra span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.barra .ativo,
+.barra .ativo:hover { background: var(--menta); color: var(--escuro); }
+.barra .ativo span { position: static; width: auto; height: auto; clip-path: none; }
+
+
+/* =====================================================
+   5. TELEMÓVEL DA SECÇÃO FIABILIDADE (index.html)
+===================================================== */
+
+.fiabilidade .telemovel {
+    width: 372px;
+    height: 764px;
+}
+
+.fiabilidade .ecra { overflow: hidden; }
+.fiabilidade .privado { padding-top: 12px; }
+
+/* janelas baixas (portátil, projetor): encolhe para caber inteiro */
+@media (max-height: 880px) { .fiabilidade .telemovel { zoom: 0.9; } }
+@media (max-height: 800px) { .fiabilidade .telemovel { zoom: 0.78; } }
+
+.vidro .papeis .estado {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+    color: #6B4B00;
+}
+
+/* cartão com a nota que a aplicação dá */
+.docs-nota {
+    margin-top: 14px;
+    padding: 18px 22px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 85% 0, #17705F 0, rgba(23, 112, 95, 0) 70%),
+        var(--escuro);
+    color: #fff;
+}
+
+.docs-nota-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 2px;
+}
+
+.vidro .docs-nota small { font-size: 14px; color: var(--menta); }
+
+.docs-nota strong {
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.docs-nota strong span {
+    margin-left: 4px;
+    font-size: 18px;
+    letter-spacing: 0;
+    color: #B5C8D1;
+}
+
+.docs-nivel {
+    margin-bottom: 6px;
+    padding: 5px 12px;
+    border-radius: 14px;
+    background: var(--menta);
+    color: var(--escuro);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* --cheio: parte da barra que está preenchida */
+.docs-nota i {
+    display: block;
+    height: 8px;
+    margin: 14px 0 12px;
+    border-radius: 4px;
+    background: linear-gradient(var(--menta), var(--menta)) 0 0 / var(--cheio) 100% no-repeat, rgba(255, 255, 255, 0.18);
+}
+
+.docs-nota p { color: #D5E1E6; }
+.docs-nota p b { color: #fff; }

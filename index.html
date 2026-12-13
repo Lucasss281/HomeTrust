@@ -13,6 +13,7 @@
     <link rel="icon" href="img/logo-icone.png">
 
     <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/telemovel.css">
 </head>
 
 <body>
@@ -37,6 +38,10 @@
     <symbol id="ic-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="ic-acompanhar" viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-4-6.9"/><path d="M21 4v5h-5"/></symbol>
     <symbol id="ic-contrato" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="ic-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="ic-nota" viewBox="0 0 24 24"><path d="M4.5 17.5a9 9 0 1 1 15 0"/><path d="m12 13 4-4.5"/><circle cx="12" cy="13" r="1.2"/></symbol>
+    <!-- rede, wi-fi e bateria da barra de cima do telemóvel -->
+    <symbol id="ic-sistema" viewBox="0 0 66 14"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 4h3v9h-3zM15 1h3v12h-3z"/><path d="M31 12.800 28.700 10a3.500 3.500 0 0 1 4.600 0zM24.500 5.800a9.500 9.500 0 0 1 13 0L36 7.600a7.200 7.200 0 0 0-10 0z"/><rect x="43.500" y="1.500" width="19" height="11" rx="3.200" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="3" width="16" height="8" rx="2"/><path d="M64 5v4c1-.300 1.600-1 1.600-2S65 5.300 64 5z"/></symbol>
 </svg>
 
 
@@ -79,10 +84,17 @@
 
 
     <!-- =================================================
-         3. INÍCIO
+         3. INÍCIO (interativo, ver js/inicio.js)
+         Escolher uma casa muda a fotografia e os dados.
+         Marcar documentos muda a nota de fiabilidade.
     ================================================== -->
 
-    <section id="inicio" class="inicio">
+    <section id="inicio" class="inicio inicio-foto">
+
+        <!-- Fotografias do Unsplash: Frames For Your Heart, Freguesia de Estrela e Sheila C -->
+        <img class="fundo-foto ativa" data-casa="cascais" src="img/casas/cascais.jpg" alt="">
+        <img class="fundo-foto" data-casa="lisboa" src="img/casas/lisboa.jpg" alt="">
+        <img class="fundo-foto" data-casa="samora" src="img/casas/samora.jpg" alt="">
 
         <div class="inicio-texto">
 
@@ -101,101 +113,59 @@
         </div>
 
 
-        <!-- Ilustração: casa com uma placa de "Arrenda-se"
-             A casa é um desenho em SVG; a placa é HTML para o texto ficar nítido. -->
+        <!-- Escolher a casa -->
 
-        <div class="inicio-imagem">
-
-            <svg class="cena" viewBox="0 0 490 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-
-                <!-- nuvem -->
-                <g class="nuvem">
-                    <ellipse cx="330" cy="72" rx="34" ry="16"/>
-                    <ellipse cx="305" cy="78" rx="22" ry="12"/>
-                    <ellipse cx="358" cy="79" rx="24" ry="11"/>
-                </g>
-
-                <!-- chão e caminho até à porta -->
-                <rect class="chao" x="0" y="452" width="490" height="68"/>
-                <polygon class="caminho" points="128,452 164,452 182,520 110,520"/>
-
-                <!-- casa -->
-                <g class="casa">
-                    <rect class="chamine" x="196" y="208" width="22" height="62"/>
-                    <rect class="parede" x="50" y="288" width="190" height="164"/>
-                    <polygon class="telhado" points="30,294 145,194 260,294"/>
-                    <!-- janelas (--luz = quando a luz acende) -->
-                    <circle class="janela" cx="145" cy="256" r="13" style="--luz: 1.3s"/>
-                    <rect class="janela" x="72" y="312" width="44" height="40" rx="3" style="--luz: 1.45s"/>
-                    <rect class="janela" x="174" y="312" width="44" height="40" rx="3" style="--luz: 1.6s"/>
-                    <rect class="janela" x="72" y="390" width="44" height="36" rx="3" style="--luz: 1.75s"/>
-                    <rect class="janela" x="174" y="390" width="44" height="36" rx="3" style="--luz: 1.9s"/>
-
-                    <!-- caixilhos das janelas -->
-                    <path class="caixilho" d="M94 312v40M72 332h44M196 312v40M174 332h44M94 390v36M196 390v36"/>
-
-                    <!-- porta -->
-                    <path class="porta" d="M126 452v-52a19 19 0 0 1 38 0v52z"/>
-                    <circle class="macaneta" cx="156" cy="428" r="2.5"/>
-
-                    <!-- arbustos -->
-                    <circle class="arbusto" cx="52" cy="448" r="18"/>
-                    <circle class="arbusto" cx="76" cy="452" r="12"/>
-                    <circle class="arbusto" cx="240" cy="448" r="16"/>
-                </g>
-
-            </svg>
+        <div class="miniaturas" role="group" aria-label="Escolher a casa">
+            <button type="button" class="ativa" data-casa="cascais" aria-pressed="true"><img src="img/casas/cascais.jpg" alt=""><span>Cascais</span></button>
+            <button type="button" data-casa="lisboa" aria-pressed="false"><img src="img/casas/lisboa.jpg" alt=""><span>Lisboa</span></button>
+            <button type="button" data-casa="samora" aria-pressed="false"><img src="img/casas/samora.jpg" alt=""><span>Samora Correia</span></button>
+        </div>
 
 
-            <!-- Poste e placa com as informações da casa -->
+        <!-- Dados da casa escolhida e nota de quem a está a ver -->
 
-            <div class="poste"></div>
+        <div class="casa-barra">
+
+            <p class="placa-topo">Arrenda-se</p>
 
             <div class="placa">
-                <p class="placa-topo">Arrenda-se</p>
-
-                <div class="placa-corpo">
-                    <b>Moradia T3</b>
-                    <p>Cascais · com jardim</p>
-
-                    <dl class="placa-dados">
-                        <div><dt>Renda</dt><dd>1 150 €/mês</dd></div>
-                        <div><dt>Área</dt><dd>120 m²</dd></div>
-                        <div><dt>Quartos</dt><dd>3</dd></div>
-                        <div><dt>Nota mínima</dt><dd>70</dd></div>
-                    </dl>
-
-                    <p class="placa-rodape">
-                        <img src="img/logo-icone.png" alt="">
-                        Veja na HomeTrust
-                    </p>
+                <div class="placa-nome">
+                    <b id="placa-nome">Moradia T3</b>
+                    <p id="placa-local">Cascais · com jardim</p>
                 </div>
+
+                <dl class="placa-dados">
+                    <div><dt>Renda</dt><dd id="placa-renda">1 150 €/mês</dd></div>
+                    <div><dt>Área</dt><dd id="placa-area">120 m²</dd></div>
+                    <div><dt>Quartos</dt><dd id="placa-quartos">3</dd></div>
+                    <div><dt>Nota mínima</dt><dd id="placa-minima">90</dd></div>
+                </dl>
             </div>
 
-
-            <!-- Cartão com a nota de quem está a ver a casa -->
+            <!-- value = nome do critério na lista PONTOS (js/casas.js) -->
+            <fieldset class="documentos">
+                <legend>Que documentos já tem?</legend>
+                <label><input type="checkbox" value="recibos" checked> Recibos <b>+25</b></label>
+                <label><input type="checkbox" value="contrato" checked> Contrato <b>+25</b></label>
+                <label><input type="checkbox" value="irs"> IRS <b>+20</b></label>
+            </fieldset>
 
             <div class="cartao-candidatura">
                 <p>A sua fiabilidade</p>
                 <div class="cartao-pontos">
-                    <strong data-contar="85">85</strong>
-                    <span>pontos<br><em>Pode candidatar-se</em></span>
+                    <strong id="nota-inicio">80</strong>
+                    <span>pontos<br><em id="resultado" class="falta" role="status">Faltam 10 pontos</em></span>
+                </div>
+                <!-- a barra é a nota; o risco branco é o que o senhorio pede -->
+                <div class="medidor" aria-hidden="true">
+                    <i id="medidor-nota"></i>
+                    <span id="medidor-minima"></span>
                 </div>
             </div>
 
         </div>
 
     </section>
-
-
-    <!-- Faixa com três números -->
-
-    <div class="faixa">
-        <div><strong>0 – 100</strong><span>pontos de fiabilidade por inquilino</span></div>
-        <div><strong>3 passos</strong><span>do registo até ao contrato</span></div>
-        <div><strong>1 só app</strong><span>anúncios, candidaturas e fiabilidade</span></div>
-    </div>
-
 
     <!-- =================================================
          4. COMO FUNCIONA (separadores)
@@ -285,7 +255,7 @@
          5. PONTUAÇÃO DE FIABILIDADE
     ================================================== -->
 
-    <section id="fiabilidade" class="bloco">
+    <section id="fiabilidade" class="bloco bloco-tom">
 
         <div class="bloco-cabecalho">
             <h2>Pontuação de fiabilidade</h2>
@@ -336,40 +306,58 @@
             </ol>
 
 
-            <!-- LADO DIREITO: ECRÃ DOS DOCUMENTOS NA APLICAÇÃO -->
+            <!-- LADO DIREITO: TELEMÓVEL COM OS DOCUMENTOS (css/telemovel.css)
+                 É só para ver: "inert" faz com que os botões não funcionem. -->
 
-            <div class="tel-documentos" role="img" aria-label="Ecrã da aplicação com os documentos fotografados e a nota de fiabilidade de 60 em 100.">
+            <div class="telemovel" role="img" aria-label="Ecrã da aplicação com os documentos fotografados e a nota de fiabilidade de 80 em 100.">
+            <div class="vidro" inert>
 
-                <div class="tel-topo"><span>9:41</span><i></i><span>100%</span></div>
+                <div class="sistema"><span>9:41</span><svg><use href="#ic-sistema"/></svg></div>
 
-                <p class="docs-titulo">Os meus documentos</p>
+                <div class="ecra">
 
-                <ul class="docs-lista">
-                    <li>
-                        <span class="docs-foto"></span>
-                        <div><b>Recibos de vencimento</b><small>3 fotografias</small></div>
-                        <em class="estado ok">Verificado</em>
-                    </li>
-                    <li>
-                        <span class="docs-foto"></span>
-                        <div><b>Contrato de trabalho</b><small>2 fotografias</small></div>
-                        <em class="estado ok">Verificado</em>
-                    </li>
-                    <li>
-                        <span class="docs-foto"></span>
-                        <div><b>Nota de liquidação de IRS</b><small>1 fotografia</small></div>
-                        <em class="estado espera">A analisar</em>
-                    </li>
-                </ul>
+                    <p class="titulo titulo-topo">Os meus documentos</p>
 
-                <div class="docs-nota">
-                    <div>
+                    <ul class="papeis">
+                        <li>
+                            <span class="papel"></span>
+                            <div><b>Recibos de vencimento</b><small>3 fotografias</small></div>
+                            <svg class="icone certo"><use href="#ic-visto"/></svg>
+                        </li>
+                        <li>
+                            <span class="papel papel-contrato"></span>
+                            <div><b>Contrato de trabalho</b><small>2 fotografias</small></div>
+                            <svg class="icone certo"><use href="#ic-visto"/></svg>
+                        </li>
+                        <li class="em-falta">
+                            <span class="papel papel-irs"></span>
+                            <div><b>Nota de liquidação de IRS</b><small>A analisar</small></div>
+                            <svg class="icone estado"><use href="#ic-relogio"/></svg>
+                        </li>
+                    </ul>
+
+                    <div class="docs-nota">
                         <small>A sua nota</small>
-                        <strong data-contar="60">60<span>/100</span></strong>
+                        <div class="docs-nota-linha">
+                            <strong data-contar="80">80<span>/100</span></strong>
+                            <span class="docs-nivel">Fiabilidade alta</span>
+                        </div>
+                        <i style="--cheio: 80%"></i>
+                        <p>Com o IRS sobe para <b>100</b>.</p>
                     </div>
-                    <p>Fiabilidade <b>média</b><br>Com o IRS sobe para 75.</p>
+
+                    <p class="privado"><svg class="icone"><use href="#ic-cadeado"/></svg> Os documentos servem para calcular a sua nota.</p>
+
                 </div>
 
+                <div class="barra">
+                    <button type="button"><svg class="icone"><use href="#ic-casa"/></svg></button>
+                    <button type="button"><svg class="icone"><use href="#ic-enviar"/></svg></button>
+                    <button type="button" class="ativo"><svg class="icone"><use href="#ic-documento"/></svg><span>Documentos</span></button>
+                    <button type="button"><svg class="icone"><use href="#ic-nota"/></svg></button>
+                </div>
+
+            </div>
             </div>
 
         </div>
@@ -387,10 +375,10 @@
                     <tr><th>Renda / rendimento</th><th>Pontos</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Até 30%</td><td>50</td></tr>
-                    <tr><td>Mais de 30% até 35%</td><td>40</td></tr>
-                    <tr><td>Mais de 35% até 40%</td><td>25</td></tr>
-                    <tr><td>Acima de 40%</td><td>10</td></tr>
+                    <tr><td>Até 30%</td><td>30</td></tr>
+                    <tr><td>Mais de 30% até 35%</td><td>25</td></tr>
+                    <tr><td>Mais de 35% até 40%</td><td>15</td></tr>
+                    <tr><td>Acima de 40%</td><td>5</td></tr>
                 </tbody>
             </table>
 
@@ -400,9 +388,9 @@
                     <tr><th>Documento</th><th>Pontos</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Últimos 3 recibos de vencimento</td><td>20</td></tr>
-                    <tr><td>Contrato de trabalho</td><td>15</td></tr>
-                    <tr><td>Nota de liquidação de IRS</td><td>15</td></tr>
+                    <tr><td>Últimos 3 recibos de vencimento</td><td>25</td></tr>
+                    <tr><td>Contrato de trabalho</td><td>25</td></tr>
+                    <tr><td>Nota de liquidação de IRS</td><td>20</td></tr>
                 </tbody>
             </table>
 
@@ -522,7 +510,7 @@
          7. PLANOS (tabela de comparação)
     ================================================== -->
 
-    <section id="planos" class="bloco">
+    <section id="planos" class="bloco bloco-tom">
 
         <div class="bloco-cabecalho">
             <h2>Planos para senhorios</h2>
@@ -695,6 +683,8 @@
 
 
 <script src="js/script.js"></script>
+<script src="js/casas.js"></script>
+<script src="js/inicio.js"></script>
 
 </body>
 </html>

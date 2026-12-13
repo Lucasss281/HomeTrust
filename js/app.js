@@ -13,32 +13,14 @@
 
 /* -----------------------------------------------------
    1. DADOS DE EXEMPLO
-   Para juntar uma casa basta copiar um bloco { ... }.
-   A imagem pode ser um .svg ou uma fotografia .jpg.
+   As casas (CASAS) e os pontos (PONTOS) estão no js/casas.js.
 ----------------------------------------------------- */
 
-const CASAS = [
-    {
-        id: "cascais", nome: "Moradia T3", tipo: "T3", local: "Cascais", renda: "1 150 €",
-        area: "120 m²", quartos: "3 quartos", minima: 70, imagem: "img/casas/cascais.svg",
-        texto: "Moradia com jardim e piscina, a poucos minutos da praia."
-    },
-    {
-        id: "lisboa", nome: "Apartamento T2", tipo: "T2", local: "Lisboa", renda: "1 100 €",
-        area: "78 m²", quartos: "2 quartos", minima: 90, imagem: "img/casas/lisboa.svg",
-        texto: "Segundo andar num prédio de azulejo, perto do metro."
-    },
-    {
-        id: "samora", nome: "Casa térrea T1", tipo: "T1", local: "Samora Correia", renda: "650 €",
-        area: "55 m²", quartos: "1 quarto", minima: 50, imagem: "img/casas/samora.svg",
-        texto: "Casa caiada com quintal, numa rua calma."
-    }
-];
-
-const PONTOS_IRS = 15;
+const PONTOS_IRS = PONTOS.irs;
 
 /* O que muda durante a demonstração */
-let nota = 85;
+const NOTA_INICIAL = PONTOS.esforco + PONTOS.recibos + PONTOS.contrato;   /* 80, falta o IRS */
+let nota = NOTA_INICIAL;
 let irsEntregue = false;
 let casaAberta = null;
 let tipoEscolhido = "todas";
@@ -185,7 +167,7 @@ function abrirAnuncio(id) {
     mostrarEcra("anuncio");
     el("anuncio-nome").focus({ preventScroll: true });
 
-    if (id === "lisboa") marcarPasso(1);
+    if (id === "cascais") marcarPasso(1);
 }
 
 
@@ -200,7 +182,7 @@ function desenharCandidaturas() {
         return { nome: casa.nome, local: casa.local, renda: casa.renda, imagem: casa.imagem, fase: 1 };
     }).reverse();
 
-    lista.push({ nome: "Estúdio T0", local: "Benavente", renda: "480 €", imagem: "img/casas/samora.svg", fase: 2 });
+    lista.push({ nome: "Estúdio T0", local: "Benavente", renda: "480 €", imagem: "img/casas/samora.jpg", fase: 2 });
 
     el("lista-candidaturas").innerHTML = lista.map(function (item) {
 
@@ -223,14 +205,14 @@ el("candidatar").addEventListener("click", function () {
     el("sucesso").hidden = false;
     el("sucesso-titulo").focus({ preventScroll: true });
 
-    if (casaAberta.id === "lisboa") marcarPasso(3);
+    if (casaAberta.id === "cascais") marcarPasso(3);
 });
 
 
 /* -----------------------------------------------------
    6. FOTOGRAFAR O IRS
    A fotografia é a fingir: espera dois segundos, marca o
-   documento como verificado e conta a nota de 85 até 100.
+   documento como verificado e conta a nota de 80 até 100.
 ----------------------------------------------------- */
 
 let temporizador = null;
@@ -267,7 +249,7 @@ el("disparar").addEventListener("click", function () {
 
 function atualizarIrs() {
     el("irs-linha").classList.toggle("em-falta", !irsEntregue);
-    el("irs-estado").textContent = irsEntregue ? "1 fotografia" : "Falta entregar, vale 15 pontos";
+    el("irs-estado").textContent = irsEntregue ? "1 fotografia" : "Falta entregar, vale " + PONTOS_IRS + " pontos";
     el("irs-pontos").textContent = irsEntregue ? PONTOS_IRS : 0;
     el("irs-barra").style.setProperty("--cheio", irsEntregue ? "100%" : "0%");
     el("abrir-camara").hidden = irsEntregue;
@@ -351,7 +333,7 @@ passos.forEach(function (botao) {
                 abrirCamara();
             }
         } else {
-            abrirAnuncio("lisboa");
+            abrirAnuncio("cascais");
         }
     });
 });
@@ -367,7 +349,7 @@ function recomecar() {
     clearTimeout(temporizador);
     cancelAnimationFrame(animacao);
 
-    nota = 85;
+    nota = NOTA_INICIAL;
     irsEntregue = false;
     candidaturas = [];
     passosFeitos = [];

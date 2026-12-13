@@ -81,7 +81,7 @@ const grupos = [
     ".faixa > div",
     ".separadores",
     ".passos-nota li",
-    ".docs-lista li",
+    ".fiabilidade .papeis li",
     ".docs-nota",
     ".criterios-titulo",
     ".criterios > *",
