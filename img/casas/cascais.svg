@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640">
+<defs>
+<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA9BF"/><stop offset=".5" stop-color="#F3D3A2"/><stop offset="1" stop-color="#F7AE7C"/></linearGradient>
+<linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C9AA8"/><stop offset="1" stop-color="#1F6C80"/></linearGradient>
+<linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CE0DA"/><stop offset="1" stop-color="#2BA3AB"/></linearGradient>
+<linearGradient id="luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B0"/><stop offset="1" stop-color="#F3AE5B"/></linearGradient>
+<linearGradient id="branco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#E9DDD2"/></linearGradient>
+</defs>
+<rect width="800" height="640" fill="url(#ceu)"/>
+<circle cx="150" cy="262" r="96" fill="#FFF0C9" opacity=".35"/><circle cx="150" cy="262" r="48" fill="#FFF6DF"/>
+<path d="M430 110c40-14 90-12 130 0 34-8 70-4 96 8-70 8-160 8-226-8zM60 150c30-10 70-10 100 0 26-6 50-2 70 6-60 6-120 4-170-6z" fill="#fff" opacity=".45"/>
+<rect y="300" width="800" height="110" fill="url(#mar)"/>
+<path d="M96 312h108v3H96zM112 326h76v3h-76zM84 342h132v3H84zM118 358h64v3h-64z" fill="#FFF0C9" opacity=".75"/>
+<path d="M800 246c-70 8-130 30-190 58h190z" fill="#3B7C82"/>
+<path d="M0 392c200-20 560-22 800-4v252H0z" fill="#4F9A72"/>
+<path d="M0 420c240-22 560-16 800 0v220H0z" fill="#3C8764"/>
+<!-- pinheiros mansos -->
+<g><path d="M664 424c4-70 0-130-14-190l12-2c16 58 22 124 18 192z" fill="#6B4A3A"/><ellipse cx="654" cy="212" rx="104" ry="36" fill="#2C6B55"/><ellipse cx="616" cy="196" rx="62" ry="28" fill="#3E8467"/><ellipse cx="690" cy="192" rx="58" ry="26" fill="#357A60"/></g>
+<g><path d="M746 430c0-48 4-90 14-130l9 2c-8 42-10 84-9 128z" fill="#5B3F32"/><ellipse cx="766" cy="290" rx="66" ry="26" fill="#2C6B55"/><ellipse cx="750" cy="278" rx="42" ry="19" fill="#3E8467"/></g>
+<!-- moradia -->
+<path d="M168 470h440l20 14H150z" fill="#27604B" opacity=".5"/>
+<rect x="196" y="352" width="392" height="120" fill="url(#branco)"/>
+<rect x="216" y="368" width="206" height="104" fill="url(#luz)"/>
+<path d="M266 368v104M318 368v104M370 368v104" stroke="#14334A" stroke-width="5"/>
+<path d="M232 446h62v-16h-62zM236 456h54" fill="#C77F45" stroke="#C77F45" stroke-width="3"/>
+<path d="M392 368v34" stroke="#14334A" stroke-width="2"/><circle cx="392" cy="408" r="8" fill="#fff"/>
+<rect x="440" y="368" width="60" height="104" fill="#7A4F37"/><path d="M452 368v104M464 368v104M476 368v104M488 368v104" stroke="#5F3B28" stroke-width="3"/>
+<rect x="520" y="392" width="48" height="46" fill="url(#luz)"/>
+<path d="M196 352h392v18H196z" fill="#14334A" opacity=".28"/>
+<rect x="246" y="222" width="376" height="130" fill="url(#branco)"/>
+<rect x="246" y="222" width="376" height="10" fill="#fff"/>
+<rect x="272" y="252" width="168" height="82" fill="url(#luz)"/><path d="M328 252v82M384 252v82" stroke="#14334A" stroke-width="5"/>
+<path d="M272 252h30c-2 30-8 58-18 82h-12z" fill="#fff" opacity=".7"/>
+<path d="M468 252h130v82H468z" fill="#8A5A3E"/><path d="M480 252v82M492 252v82M504 252v82M516 252v82M528 252v82M540 252v82M552 252v82M564 252v82M576 252v82M588 252v82" stroke="#6C4430" stroke-width="3"/>
+<path d="M264 316h184v3H264zM264 326h184v2H264z" fill="#14334A" opacity=".5"/>
+<!-- terraço e piscina -->
+<path d="M120 472h540l60 46H70z" fill="#F2E3D3"/><path d="M70 518h650v10H70z" fill="#CDB8A5"/>
+<path d="M150 528h500l100 112H40z" fill="url(#agua)"/>
+<path d="M270 540h150l10 24H256zM236 580h210l8 18H222z" fill="#FFE2A6" opacity=".45"/>
+<path d="M500 552c30-6 60 6 92 0M160 604c34-7 60 7 96 0M540 612c40-7 70 7 110 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+<path d="M0 470c40-22 96-18 122 12 12 30-10 60-40 70H0z" fill="#2C6B55"/><path d="M0 500c30-12 60-8 78 12 6 22-8 40-28 48H0z" fill="#3E8467"/>
+<path d="M800 470c-40-16-84-8-98 22-4 30 24 48 46 54h52z" fill="#2C6B55"/>
+</svg>

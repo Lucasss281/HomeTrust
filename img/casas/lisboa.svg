@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640">
+<defs>
+<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC3DD"/><stop offset=".7" stop-color="#F6DCCB"/></linearGradient>
+<linearGradient id="vidro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B8799"/><stop offset="1" stop-color="#23495C"/></linearGradient>
+<pattern id="azulejo" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#E9F3F6"/><path d="M14 2 26 14 14 26 2 14z" fill="none" stroke="#3B82A8" stroke-width="2.5"/><circle cx="14" cy="14" r="4" fill="#2B6C93"/><path d="M0 0h5L0 5zM28 0v5l-5-5zM0 28v-5l5 5zM28 28h-5l5-5z" fill="#3B82A8"/></pattern>
+<g id="janela"><rect x="-27" y="-6" width="54" height="104" fill="#fff"/><rect x="-21" y="0" width="42" height="98" fill="url(#vidro)"/><path d="M0 0v98M-21 34h42" stroke="#fff" stroke-width="4"/><path d="M-21 0h14l-14 40z" fill="#fff" opacity=".25"/></g>
+<g id="varanda"><rect x="-40" y="94" width="80" height="7" fill="#D8CFC6"/><path d="M-37 62h74M-37 62v32M-27 62v32M-17 62v32M-7 62v32M3 62v32M13 62v32M23 62v32M33 62v32M37 62v32" stroke="#17313F" stroke-width="3" fill="none"/></g>
+</defs>
+<rect width="800" height="640" fill="url(#ceu)"/>
+<path d="M80 90c40-16 96-14 134 2 30-8 60-2 80 8-70 8-150 6-214-10zM540 60c36-12 80-10 112 2 24-6 50-2 66 6-60 8-120 6-178-8z" fill="#fff" opacity=".7"/>
+<path d="M0 250c90-60 200-84 320-70 60-30 120-30 180-8 120-14 220 12 300 56v200H0z" fill="#C9A9A0" opacity=".55"/>
+<path d="M330 176v-34h12v10h12v-10h12v10h12v-10h12v10h12v-10h12v10h12v-10h14v34z" fill="#B58F87" opacity=".7"/>
+<!-- prédio amarelo -->
+<path d="M0 206h214v350H0z" fill="#F0BE4E"/><path d="M0 206h214v14H0z" fill="#FBE5B4"/><path d="M-10 206 30 160h160l36 46z" fill="#B9573F"/><path d="M76 160v-26h62v26z" fill="#F0BE4E"/><path d="M68 134h78l-39-26z" fill="#A2472F"/><rect x="92" y="136" width="30" height="24" fill="url(#vidro)"/>
+<use href="#janela" x="52" y="256"/><use href="#janela" x="156" y="256"/><use href="#varanda" x="52" y="256"/><use href="#varanda" x="156" y="256"/>
+<use href="#janela" x="52" y="400"/><use href="#janela" x="156" y="400"/><use href="#varanda" x="156" y="400"/>
+<!-- prédio rosa -->
+<path d="M586 232h214v324H586z" fill="#E59A8C"/><path d="M586 232h214v14H586z" fill="#FADBD2"/><path d="M574 232l40-46h186v46z" fill="#B9573F"/>
+<use href="#janela" x="646" y="280"/><use href="#janela" x="748" y="280"/><use href="#varanda" x="646" y="280"/><use href="#varanda" x="748" y="280"/>
+<use href="#janela" x="646" y="420"/><use href="#janela" x="748" y="420"/>
+<!-- prédio de azulejo, o do anúncio -->
+<path d="M214 140h372v416H214z" fill="url(#azulejo)"/><path d="M214 140h18v416h-18zM568 140h18v416h-18z" fill="#F7F1E8"/><path d="M206 126h388v18H206z" fill="#F7F1E8"/><path d="M206 144h388v6H206z" fill="#17313F" opacity=".25"/>
+<path d="M222 126 264 74h272l42 52z" fill="#C4654A"/><path d="M264 74h272l6 8H258z" fill="#D98266"/>
+<path d="M300 126V96h50v30zM450 126V96h50v30z" fill="#F7F1E8"/><path d="M292 96h66l-33-24zM442 96h66l-33-24z" fill="#A2472F"/><path d="M310 102h30v24h-30zM460 102h30v24h-30z" fill="url(#vidro)"/>
+<use href="#janela" x="290" y="184"/><use href="#janela" x="400" y="184"/><use href="#janela" x="510" y="184"/>
+<use href="#varanda" x="290" y="184"/><use href="#varanda" x="400" y="184"/><use href="#varanda" x="510" y="184"/>
+<use href="#janela" x="290" y="318"/><use href="#janela" x="400" y="318"/><use href="#janela" x="510" y="318"/>
+<use href="#varanda" x="290" y="318"/><use href="#varanda" x="400" y="318"/><use href="#varanda" x="510" y="318"/>
+<path d="M264 372c8-12 18-12 24 0 8-10 18-8 24 2v10h-48zM484 238c8-12 18-12 24 0 8-10 18-8 24 2v10h-48z" fill="#3E8467"/><circle cx="276" cy="370" r="5" fill="#E2574C"/><circle cx="300" cy="372" r="5" fill="#E2574C"/><circle cx="498" cy="236" r="5" fill="#E2574C"/>
+<path d="M214 446h372v110H214z" fill="#EFE5D8"/><path d="M214 442h372v8H214z" fill="#fff"/>
+<path d="M368 556v-66a32 32 0 0 1 64 0v66z" fill="#0F6B5C"/><path d="M400 460v96" stroke="#0A5549" stroke-width="3"/><circle cx="392" cy="512" r="3.5" fill="#F2C94C"/>
+<path d="M258 470h64v62h-64zM478 470h64v62h-64z" fill="#fff"/><path d="M264 476h52v50h-52zM484 476h52v50h-52z" fill="url(#vidro)"/>
+<!-- rua -->
+<path d="M0 556h800v84H0z" fill="#B9AFA8"/><path d="M0 556h800v14H0z" fill="#E4DCD3"/><path d="M0 596h800v4H0zM0 622h800v4H0z" fill="#7E7672"/>
+<path d="M0 556h800v10H0z" fill="#17313F" opacity=".12"/>
+</svg>
