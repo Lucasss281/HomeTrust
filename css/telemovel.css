@@ -12,69 +12,70 @@
    1. MOLDURA E ECRÃ
 ===================================================== */
 
+/* aspeto de Android: cantos pouco redondos, moldura fina e igual a toda a volta */
 .telemovel {
     position: relative;
     width: 368px;
-    height: clamp(640px, calc(100vh - 168px), 764px);   /* adapta-se à altura da janela */
-    padding: 11px;
-    border-radius: 60px;
-    background: #05090C;
+    height: clamp(680px, calc(100vh - 160px), 800px);   /* adapta-se à altura da janela */
+    padding: 9px;
+    border-radius: 40px;
+    background: #0A0E11;
     box-shadow:
-        inset 0 0 0 2px #7C8E98,
-        inset 0 0 0 4px #1B262D,
+        inset 0 0 0 2px #56636B,
         0 40px 60px -20px rgba(0, 0, 0, 0.6);
     font-size: 15px;
     line-height: 1.4;
 }
 
-/* botões de lado */
+/* botões do volume e de ligar, os dois do lado direito */
 .telemovel::before,
 .telemovel::after {
     content: "";
     position: absolute;
+    right: -3px;
     width: 3px;
-    border-radius: 2px;
-    background: #7C8E98;
+    border-radius: 0 2px 2px 0;
+    background: #56636B;
 }
 
-.telemovel::before { left: -3px; top: 150px; height: 56px; box-shadow: 0 70px #7C8E98; }
-.telemovel::after { right: -3px; top: 178px; height: 88px; }
+.telemovel::before { top: 130px; height: 96px; }
+.telemovel::after { top: 252px; height: 54px; }
 
 .vidro {
     --app-fundo: #F3F6F5;
     position: relative;
     height: 100%;
-    border-radius: 49px;
+    border-radius: 31px;
     background: var(--app-fundo);
     overflow: hidden;
     isolation: isolate;
     transform: translateZ(0);   /* prende aqui dentro o que tem position: fixed */
 }
 
-/* ilha da câmara */
+/* câmara: um furo redondo no ecrã */
 .vidro::before {
     content: "";
     position: absolute;
-    top: 11px;
+    top: 12px;
     left: 50%;
-    z-index: 6;
-    width: 100px;
-    height: 28px;
-    margin-left: -50px;
-    border-radius: 14px;
-    background: #05090C;
+    z-index: 9;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #24384A 0 3px, #05090C 4px);
 }
 
-/* traço do fundo do ecrã */
+/* traço dos gestos, no fundo do ecrã */
 .vidro::after {
     content: "";
     position: absolute;
-    bottom: 7px;
+    bottom: 8px;
     left: 50%;
     z-index: 8;
-    width: 120px;
+    width: 104px;
     height: 4px;
-    margin-left: -60px;
+    margin-left: -52px;
     border-radius: 2px;
     background: var(--escuro);
     pointer-events: none;
@@ -89,15 +90,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 50px;
-    padding: 0 26px 0 34px;
+    height: 44px;
+    padding: 0 20px 0 24px;
     color: var(--escuro);
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     pointer-events: none;
 }
 
-.sistema svg { width: 64px; height: 14px; fill: currentColor; }
+.sistema svg { width: 54px; height: 15px; fill: currentColor; }
 
 /* nos ecrãs escuros as horas ficam brancas */
 .barra-clara .sistema { color: #fff; }
@@ -109,8 +110,9 @@
 .ecra {
     position: absolute;
     inset: 0;
-    padding: 62px 20px 112px;
+    padding: 58px 20px 100px;
     overflow-y: auto;
+    scroll-padding-bottom: 120px;   /* o campo escolhido nunca fica tapado pela barra */
     scrollbar-width: none;
     animation: entrarEcra 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -165,7 +167,7 @@
     min-height: 52px;
     padding: 0 24px;
     border: 0;
-    border-radius: 18px;
+    border-radius: 26px;
     background: var(--acao);
     color: #fff;
     font-size: 16px;
@@ -179,10 +181,14 @@
 .app-botao[hidden] { display: none; }
 .app-botao-largo { width: 100%; }
 
+/* botão secundário, só com contorno */
+.app-botao-linha { background: none; border: 1px solid #7E949E; color: var(--texto); }
+.app-botao-linha:hover { background: #E0E8E5; }
+
 .redondo {
     position: absolute;
-    top: 56px;
-    left: 18px;
+    top: 52px;
+    left: 16px;
     z-index: 3;
     display: grid;
     place-items: center;
@@ -197,6 +203,10 @@
 }
 
 .redondo .icone { transform: rotate(180deg); }   /* a seta do site aponta para a direita */
+.redondo[hidden] { display: none; }
+
+.redondo-direita { left: auto; right: 16px; }
+.redondo-direita .icone { width: 20px; height: 20px; transform: none; }
 
 
 /* =====================================================
@@ -265,54 +275,51 @@
    4. BARRA DE NAVEGAÇÃO
 ===================================================== */
 
+/* encostada ao fundo, com o nome por baixo de cada ícone, como no Android */
 .barra {
     position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 20px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 4;
-    display: flex;
-    justify-content: space-between;
-    padding: 7px;
-    border-radius: 32px;
-    background: var(--escuro);
-    box-shadow: 0 14px 28px rgba(11, 34, 48, 0.35);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 9px 6px 23px;
+    background: #E4EDEA;
 }
 
 .barra[hidden] { display: none; }
 
 .barra button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    flex-shrink: 0;
-    min-width: 50px;
-    height: 50px;
-    padding: 0 12px;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 0;
     border: 0;
-    border-radius: 25px;
     background: none;
-    color: #B5C8D1;
-    font-size: 14px;
-    font-weight: 700;
-    transition: background 0.25s, color 0.25s;
+    color: var(--texto-suave);
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.barra button:hover { color: #fff; }
-
-/* só o ecrã aberto mostra o nome; os outros guardam-no para os leitores de ecrã */
-.barra span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+.barra .icone {
+    box-sizing: border-box;
+    width: 58px;
+    height: 30px;
+    padding: 4px 0;
+    border-radius: 15px;
+    transition: background 0.25s;
 }
 
-.barra .ativo,
-.barra .ativo:hover { background: var(--menta); color: var(--escuro); }
-.barra .ativo span { position: static; width: auto; height: auto; clip-path: none; }
+.barra button:hover .icone { background: #D2DFDA; }
+
+/* o senhorio só tem três ecrãs na barra */
+.barra-senhorio { grid-template-columns: repeat(3, 1fr); }
+
+/* o ecrã aberto tem o ícone dentro de uma cápsula de cor */
+.barra .ativo { color: var(--escuro); font-weight: 800; }
+.barra .ativo .icone,
+.barra .ativo:hover .icone { background: var(--menta); }
 
 
 /* =====================================================
@@ -320,16 +327,15 @@
 ===================================================== */
 
 .fiabilidade .telemovel {
-    width: 372px;
-    height: 764px;
+    width: 376px;
+    height: 800px;
 }
 
 .fiabilidade .ecra { overflow: hidden; }
 .fiabilidade .privado { padding-top: 12px; }
 
-/* janelas baixas (portátil, projetor): encolhe para caber inteiro */
-@media (max-height: 880px) { .fiabilidade .telemovel { zoom: 0.9; } }
-@media (max-height: 800px) { .fiabilidade .telemovel { zoom: 0.78; } }
+/* janelas baixas (portátil, projetor): só um pouco mais pequeno */
+@media (max-height: 800px) { .fiabilidade .telemovel { zoom: 0.9; } }
 
 .vidro .papeis .estado {
     display: grid;

@@ -23,6 +23,7 @@ const CASAS = [
     {
         id: "samora", nome: "Casa térrea T1", tipo: "T1", local: "Samora Correia", detalhe: "com quintal",
         renda: "650 €", area: "55 m²", quartos: "1 quarto", minima: 70,
+        doSenhorio: true,    /* é a casa da senhoria da demonstração */
         imagem: "img/casas/samora.jpg",
         texto: "Casa caiada com quintal, numa rua calma."
     }
@@ -35,3 +36,11 @@ const PONTOS = {
     contrato: 25,
     irs: 20
 };
+
+/* Candidatos à casa de Samora Correia. A nota não se escreve:
+   é a soma da taxa de esforço com os documentos entregues. */
+const CANDIDATOS = [
+    { id: "ines", casa: "samora", nome: "Inês R.", cor: "#F6C9B4", esforco: 25, recibos: true, contrato: true, irs: true, estado: "enviada" },     /* 95 */
+    { id: "tiago", casa: "samora", nome: "Tiago M.", cor: "#BFD9F2", esforco: 30, recibos: true, contrato: true, irs: false, estado: "enviada" },  /* 80 */
+    { id: "sara", casa: "samora", nome: "Sara L.", cor: "#F4DE9B", esforco: 25, recibos: true, contrato: false, irs: true, estado: "enviada" }     /* 70 */
+];

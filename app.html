@@ -39,8 +39,12 @@
     <symbol id="ic-camara" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
     <symbol id="ic-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="ic-repetir" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/></symbol>
+    <symbol id="ic-sair" viewBox="0 0 24 24"><path d="M13 4H6v16h7"/><path d="M11 12h10M17.5 8.5 21 12l-3.5 3.5"/></symbol>
+    <symbol id="ic-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 5.5"/><path d="M18 14.8c2 .8 3.2 2.5 3.2 5.2"/></symbol>
+    <symbol id="ic-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-lapis" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
     <!-- rede, wi-fi e bateria da barra de cima do telemóvel -->
-    <symbol id="ic-sistema" viewBox="0 0 66 14"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 4h3v9h-3zM15 1h3v12h-3z"/><path d="M31 12.800 28.700 10a3.500 3.500 0 0 1 4.600 0zM24.500 5.800a9.500 9.500 0 0 1 13 0L36 7.600a7.200 7.200 0 0 0-10 0z"/><rect x="43.500" y="1.500" width="19" height="11" rx="3.200" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="3" width="16" height="8" rx="2"/><path d="M64 5v4c1-.300 1.600-1 1.600-2S65 5.300 64 5z"/></symbol>
+    <symbol id="ic-sistema" viewBox="0 0 54 15"><path d="M0 4.500a13.500 13.500 0 0 1 18 0L9 14.500z"/><path d="M37 1v13.500H23.500z"/><path d="M45.500 1.800V.5h4v1.300H51a1 1 0 0 1 1 1v10.700a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V2.800a1 1 0 0 1 1-1z"/></symbol>
 </svg>
 
 
@@ -100,7 +104,7 @@
                 percurso.
             </p>
 
-            <ol class="percurso">
+            <ol class="percurso" id="percurso-inquilino">
                 <li>
                     <button type="button" data-passo="1">
                         <span class="percurso-num">1</span>
@@ -121,7 +125,30 @@
                 </li>
             </ol>
 
+            <!-- aparece quando se escolhe "Sou senhorio" -->
+            <ol class="percurso" id="percurso-senhorio" hidden>
+                <li>
+                    <button type="button" data-passo="4">
+                        <span class="percurso-num">1</span>
+                        <span><b>Anuncie uma casa</b> Fotografia, renda e a nota mínima que pede.</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" data-passo="5">
+                        <span class="percurso-num">2</span>
+                        <span><b>Veja os candidatos</b> Abra um e veja como chegou à nota.</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" data-passo="6">
+                        <span class="percurso-num">3</span>
+                        <span><b>Aceite um candidato</b> O inquilino recebe a resposta na app.</span>
+                    </button>
+                </li>
+            </ol>
+
             <p class="percurso-fim">
+
                 <button type="button" id="recomecar"><svg class="icone"><use href="#ic-repetir"/></svg> Recomeçar</button>
                 <span>Casas e dados de exemplo.</span>
             </p>
@@ -136,18 +163,87 @@
             <div class="telemovel" role="group" aria-label="Demonstração da aplicação HomeTrust">
             <div class="vidro" id="vidro">
 
-                <div class="sistema" aria-hidden="true"><span>9:41</span><svg><use href="#ic-sistema"/></svg></div>
+                <div class="sistema" aria-hidden="true"><span>10:30</span><svg><use href="#ic-sistema"/></svg></div>
+
+
+                <!-- ENTRAR NA CONTA
+                     É só uma demonstração: o email e a palavra-passe são de
+                     exemplo, não se podem mudar e nada é guardado ou enviado. -->
+                <div class="ecra ecra-entrar" id="ecra-entrar">
+
+                    <div class="entrar-topo">
+                        <img src="img/casas/cascais.jpg" alt="">
+                        <p class="entrar-marca"><img src="img/logo-icone-branco.png" alt=""> HomeTrust</p>
+                    </div>
+
+                    <div class="entrar-folha">
+
+                        <h2 class="titulo" id="entrar-titulo" tabindex="-1">Entrar</h2>
+
+                        <div class="perfis" role="group" aria-label="Tipo de conta">
+                            <button type="button" class="ativo" data-perfil="inquilino" aria-pressed="true">Sou inquilino</button>
+                            <button type="button" data-perfil="senhorio" aria-pressed="false">Sou senhorio</button>
+                        </div>
+
+                        <label class="campo">Email
+                            <input type="text" data-email value="rogerio@exemplo.pt" readonly>
+                        </label>
+
+                        <label class="campo">Palavra-passe
+                            <input type="text" value="••••••••••" aria-description="Palavra-passe de exemplo" readonly>
+                        </label>
+
+                        <button type="button" class="app-botao app-botao-largo" id="entrar">Entrar</button>
+
+                        <p class="entrar-outro">Ainda não tem conta? <button type="button" data-ecra="registar">Criar conta</button></p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CRIAR CONTA -->
+                <div class="ecra ecra-registar" id="ecra-registar" hidden>
+
+                    <button type="button" class="redondo" data-ecra="entrar" aria-label="Voltar a entrar"><svg class="icone"><use href="#ic-seta"/></svg></button>
+
+                    <h2 class="titulo" id="registar-titulo" tabindex="-1">Criar conta</h2>
+
+                    <div class="perfis" role="group" aria-label="Tipo de conta">
+                        <button type="button" class="ativo" data-perfil="inquilino" aria-pressed="true">Sou inquilino</button>
+                        <button type="button" data-perfil="senhorio" aria-pressed="false">Sou senhorio</button>
+                    </div>
+
+                    <!-- o nome pode mudar-se: aparece depois em "Olá, ..." -->
+                    <label class="campo">Nome
+                        <input type="text" id="registar-nome" maxlength="16" autocomplete="off" spellcheck="false">
+                    </label>
+
+                    <label class="campo">Email
+                        <input type="text" data-email value="rogerio@exemplo.pt" readonly>
+                    </label>
+
+                    <label class="campo">Palavra-passe
+                        <input type="text" value="••••••••••" aria-description="Palavra-passe de exemplo" readonly>
+                    </label>
+
+                    <button type="button" class="app-botao app-botao-largo" id="registar">Criar conta</button>
+
+                    <p class="registar-nota" id="registar-nota"></p>
+
+                </div>
 
 
                 <!-- ECRÃ 1: CASAS -->
-                <div class="ecra" id="ecra-casas">
+                <div class="ecra" id="ecra-casas" hidden>
 
                     <div class="ola">
-                        <p>Olá, rogério</p>
+                        <p>Olá, <span id="ola-nome">Rogério</span></p>
+                        <button type="button" class="ola-sair" data-ecra="entrar" aria-label="Sair da conta"><svg class="icone"><use href="#ic-sair"/></svg></button>
                         <button type="button" class="ola-nota" data-ecra="nota"><svg class="icone"><use href="#ic-escudo"/></svg><span data-nota>80</span> pontos</button>
                     </div>
 
-                    <h2 class="titulo">Encontre a sua próxima casa</h2>
+                    <h2 class="titulo" id="casas-titulo" tabindex="-1">Encontre a sua próxima casa</h2>
 
                     <label class="procura">
                         <svg class="icone"><use href="#ic-lupa"/></svg>
@@ -293,7 +389,142 @@
                 </div>
 
 
-                <!-- Barra de navegação da app -->
+                <!-- =========================================
+                     LADO DO SENHORIO (js/senhorio.js)
+                     Não entrega documentos nem se candidata:
+                     anuncia casas e responde aos candidatos.
+                ========================================== -->
+
+                <!-- SENHORIO 1: OS MEUS ANÚNCIOS -->
+                <div class="ecra" id="ecra-anuncios" hidden>
+
+                    <div class="ola">
+                        <p>Olá, <span id="ola-senhorio">Helena</span></p>
+                        <button type="button" class="ola-sair ola-sair-fim" data-ecra="entrar" aria-label="Sair da conta"><svg class="icone"><use href="#ic-sair"/></svg></button>
+                    </div>
+
+                    <h2 class="titulo titulo-topo" id="anuncios-titulo" tabindex="-1">Os meus anúncios</h2>
+
+                    <div id="lista-anuncios"></div>
+
+                    <button type="button" class="app-botao app-botao-largo" data-novo><svg class="icone"><use href="#ic-mais"/></svg> Anunciar outra casa</button>
+
+                </div>
+
+
+                <!-- SENHORIO 2: ANUNCIAR OU EDITAR UMA CASA -->
+                <div class="ecra" id="ecra-publicar" hidden>
+
+                    <h2 class="titulo titulo-topo" id="publicar-titulo" tabindex="-1">Anunciar casa</h2>
+
+                    <p class="form-nome" id="nome-foto">Fotografia</p>
+                    <div class="form-fotos" id="form-foto" role="group" aria-labelledby="nome-foto">
+                        <button type="button" value="img/casas/lisboa.jpg" aria-label="Prédio de azulejo"><img src="img/casas/lisboa.jpg" alt=""></button>
+                        <button type="button" value="img/casas/cascais.jpg" aria-label="Moradia com piscina"><img src="img/casas/cascais.jpg" alt=""></button>
+                        <button type="button" value="img/casas/samora.jpg" aria-label="Casa térrea"><img src="img/casas/samora.jpg" alt=""></button>
+                        <label><svg class="icone"><use href="#ic-camara"/></svg>Outra<input type="file" id="form-ficheiro" accept="image/*"></label>
+                    </div>
+
+                    <p class="form-nome" id="nome-casa">Tipo de casa</p>
+                    <div class="filtros form-filtros" id="form-casa" role="group" aria-labelledby="nome-casa">
+                        <button type="button" value="Apartamento">Apartamento</button>
+                        <button type="button" value="Moradia">Moradia</button>
+                        <button type="button" value="Casa térrea">Casa térrea</button>
+                    </div>
+
+                    <p class="form-nome" id="nome-tipologia">Tipologia</p>
+                    <div class="filtros form-filtros" id="form-tipologia" role="group" aria-labelledby="nome-tipologia">
+                        <button type="button" value="T1">T1</button>
+                        <button type="button" value="T2">T2</button>
+                        <button type="button" value="T3">T3</button>
+                    </div>
+
+                    <label class="campo">Localidade
+                        <input type="text" id="form-local" maxlength="20" placeholder="Por exemplo, Benavente" autocomplete="off" aria-describedby="form-local-erro">
+                        <span class="erro" id="form-local-erro"></span>
+                    </label>
+
+                    <div class="campos-lado">
+                        <label class="campo">Renda por mês (€)
+                            <input type="text" inputmode="numeric" id="form-renda" maxlength="5" placeholder="700" autocomplete="off" aria-describedby="form-renda-erro">
+                            <span class="erro" id="form-renda-erro"></span>
+                        </label>
+                        <label class="campo">Área (m²)
+                            <input type="text" inputmode="numeric" id="form-area" maxlength="4" placeholder="80" autocomplete="off" aria-describedby="form-area-erro">
+                            <span class="erro" id="form-area-erro"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-minima">
+                        <label for="form-minima">Nota mínima do inquilino</label>
+                        <strong id="form-minima-valor">70</strong>
+                        <input type="range" id="form-minima" min="0" max="100" step="5" value="70" aria-describedby="form-minima-frase">
+                        <p id="form-minima-frase"></p>
+                    </div>
+
+                    <button type="button" class="app-botao app-botao-largo" id="publicar">Publicar anúncio</button>
+                    <button type="button" class="app-botao app-botao-largo app-botao-linha" id="retirar" hidden>Retirar anúncio</button>
+
+                </div>
+
+
+                <!-- SENHORIO 3: CANDIDATOS DE TODAS AS CASAS -->
+                <div class="ecra" id="ecra-candidatos" hidden>
+                    <h2 class="titulo" id="candidatos-titulo" tabindex="-1">Candidatos</h2>
+                    <ul class="lista-candidatos" id="todos-candidatos"></ul>
+                </div>
+
+
+                <!-- SENHORIO 4: UMA CASA E OS SEUS CANDIDATOS -->
+                <div class="ecra ecra-senhorio" id="ecra-gerir" hidden>
+
+                    <button type="button" class="redondo" data-ecra="anuncios" aria-label="Voltar aos anúncios"><svg class="icone"><use href="#ic-seta"/></svg></button>
+                    <button type="button" class="redondo redondo-direita" id="editar" aria-label="Editar o anúncio"><svg class="icone"><use href="#ic-lapis"/></svg></button>
+
+                    <div class="senhorio-casa">
+                        <img id="gerir-foto" src="img/casas/samora.jpg" alt="">
+                        <div><h2 class="titulo" id="gerir-titulo" tabindex="-1"></h2><p id="gerir-local"></p></div>
+                    </div>
+
+                    <ul class="lista-candidatos candidatos" id="gerir-lista"></ul>
+
+                </div>
+
+
+                <!-- SENHORIO 5: UM CANDIDATO -->
+                <div class="ecra ecra-candidato" id="ecra-candidato" hidden>
+
+                    <button type="button" class="redondo" id="voltar-candidatos" aria-label="Voltar à lista"><svg class="icone"><use href="#ic-seta"/></svg></button>
+
+                    <div class="nota-topo candidato-topo">
+                        <h2 class="titulo" id="candidato-titulo" tabindex="-1"></h2>
+                        <p id="candidato-casa"></p>
+                        <strong id="candidato-nota"></strong>
+                        <p class="candidato-nivel" id="candidato-nivel"></p>
+                    </div>
+
+                    <ul class="parcelas" id="candidato-parcelas"></ul>
+
+                    <p class="privado"><svg class="icone"><use href="#ic-cadeado"/></svg> Documentos verificados pela HomeTrust.</p>
+
+                    <div class="anuncio-acao">
+                        <button type="button" class="app-botao app-botao-linha" id="recusar">Recusar</button>
+                        <button type="button" class="app-botao" id="aceitar">Aceitar</button>
+                        <p class="candidato-estado" id="candidato-estado" hidden></p>
+                    </div>
+
+                </div>
+
+
+                <!-- Barra de navegação do senhorio -->
+                <div class="barra barra-senhorio" id="barra-senhorio" role="group" aria-label="Ecrãs do senhorio" hidden>
+                    <button type="button" data-ecra="anuncios"><svg class="icone"><use href="#ic-casa"/></svg><span>Anúncios</span></button>
+                    <button type="button" data-ecra="publicar" data-novo><svg class="icone"><use href="#ic-mais"/></svg><span>Anunciar</span></button>
+                    <button type="button" data-ecra="candidatos"><svg class="icone"><use href="#ic-pessoas"/></svg><span>Candidatos</span></button>
+                </div>
+
+
+                <!-- Barra de navegação do inquilino -->
                 <div class="barra" id="barra" role="group" aria-label="Ecrãs da aplicação">
                     <button type="button" data-ecra="casas"><svg class="icone"><use href="#ic-casa"/></svg><span>Casas</span></button>
                     <button type="button" data-ecra="candidaturas"><svg class="icone"><use href="#ic-enviar"/></svg><span>Candidaturas</span></button>
@@ -307,8 +538,8 @@
                     <div class="sucesso-folha">
                         <svg class="sucesso-visto" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38"/><path d="m24 41 11 11 22-24" pathLength="1"/></svg>
                         <h2 class="titulo" id="sucesso-titulo" tabindex="-1">Candidatura enviada</h2>
-                        <p>O senhorio já a recebeu, com a sua nota de <span data-nota>80</span> pontos.</p>
-                        <button type="button" class="app-botao app-botao-largo" data-ecra="candidaturas">Ver candidaturas</button>
+                        <p id="sucesso-texto"></p>
+                        <button type="button" class="app-botao app-botao-largo" id="sucesso-botao" data-ecra="candidaturas">Ver candidaturas</button>
                     </div>
                 </div>
 
@@ -342,18 +573,15 @@
         <div class="telemovel telemovel-cortado" role="group" aria-label="Ecrã do senhorio com três candidaturas, ordenadas pela nota">
         <div class="vidro barra-clara">
 
-            <div class="sistema" aria-hidden="true"><span>9:41</span><svg><use href="#ic-sistema"/></svg></div>
+            <div class="sistema" aria-hidden="true"><span>10:30</span><svg><use href="#ic-sistema"/></svg></div>
 
-            <div class="ecra">
+            <div class="ecra ecra-senhorio">
                 <div class="senhorio-casa">
                     <img src="img/casas/samora.jpg" alt="">
                     <div><h3 class="titulo">Casa térrea T1</h3><p>Samora Correia, mínimo 70 pontos</p></div>
                 </div>
-                <ul class="candidatos">
-                    <li><span class="retrato" style="--cor: #F6C9B4">IR</span><div><b>Inês R.</b><small>3 documentos verificados</small></div><strong style="--nota: 95">95</strong></li>
-                    <li><span class="retrato" style="--cor: #BFD9F2">TM</span><div><b>Tiago M.</b><small>2 documentos verificados</small></div><strong style="--nota: 80">80</strong></li>
-                    <li><span class="retrato" style="--cor: #F4DE9B">SL</span><div><b>Sara L.</b><small>2 documentos verificados</small></div><strong style="--nota: 70">70</strong></li>
-                </ul>
+                <!-- criados pelo js/senhorio.js, a partir da lista CANDIDATOS (js/casas.js) -->
+                <ul class="lista-candidatos candidatos" id="candidatos-exemplo"></ul>
             </div>
 
         </div>
@@ -435,6 +663,7 @@
 <script src="js/script.js"></script>
 <script src="js/casas.js"></script>
 <script src="js/app.js"></script>
+<script src="js/senhorio.js"></script>
 
 </body>
 </html>

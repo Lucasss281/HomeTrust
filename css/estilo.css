@@ -767,7 +767,7 @@ img { max-width: 100%; display: block; }
 
 .fiabilidade {
     display: grid;
-    grid-template-columns: 1fr 372px;
+    grid-template-columns: 1fr 376px;
     gap: 96px;
     align-items: center;
 }

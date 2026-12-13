@@ -1,5 +1,6 @@
 /* =====================================================
    DEMONSTRAÇÃO DA APLICAÇÃO (só na página app.html)
+   Lado do inquilino. O lado do senhorio está no js/senhorio.js.
    1. Dados de exemplo
    2. Mudar de ecrã
    3. Lista de casas, procura e filtros
@@ -7,7 +8,8 @@
    5. Candidaturas
    6. Fotografar o IRS (a nota sobe)
    7. Percurso em três passos
-   8. Começar do zero
+   8. Entrar, criar conta e sair
+   9. Começar do zero
 ===================================================== */
 
 
@@ -24,12 +26,44 @@ let nota = NOTA_INICIAL;
 let irsEntregue = false;
 let casaAberta = null;
 let tipoEscolhido = "todas";
-let candidaturas = [];       /* casas a que já se candidatou */
+let casas = [];              /* cópia da lista CASAS, para se poder juntar e editar */
+let candidatos = [];         /* todas as candidaturas; as do inquilino têm "meu: true" */
 let passosFeitos = [];       /* passos do percurso já feitos */
 
 /* Atalho para document.getElementById */
 function el(id) {
     return document.getElementById(id);
+}
+
+/* Texto escrito pelo utilizador: troca os sinais do HTML, para
+   aparecer tal e qual e não estragar a página */
+function seguro(texto) {
+    return texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* nota de um candidato: taxa de esforço mais os documentos entregues */
+function notaDe(candidato) {
+    return candidato.esforco
+        + (candidato.recibos ? PONTOS.recibos : 0)
+        + (candidato.contrato ? PONTOS.contrato : 0)
+        + (candidato.irs ? PONTOS.irs : 0);
+}
+
+/* candidatos de uma casa com a nota mínima, do melhor para o pior */
+function candidatosDe(casa) {
+    return candidatos.filter(function (candidato) {
+        return candidato.casa === casa.id && notaDe(candidato) >= casa.minima;
+    }).sort(function (a, b) {
+        return notaDe(b) - notaDe(a);
+    });
+}
+
+/* o inquilino e o senhorio mexem nas mesmas listas: depois de
+   cada mudança desenham-se os dois lados */
+function atualizarListas() {
+    desenharCasas();
+    desenharCandidaturas();
+    desenharAnuncios();
 }
 
 
@@ -40,6 +74,10 @@ function el(id) {
 
 const vidro = el("vidro");
 
+/* ecrãs que têm a barra de navegação em baixo */
+const ECRAS_INQUILINO = ["casas", "candidaturas", "documentos", "nota"];
+const ECRAS_SENHORIO = ["anuncios", "candidatos", "publicar"];
+
 function mostrarEcra(nome) {
 
     vidro.querySelectorAll(".ecra").forEach(function (ecra) {
@@ -49,12 +87,13 @@ function mostrarEcra(nome) {
     el("ecra-" + nome).scrollTop = 0;
     el("sucesso").hidden = true;
 
-    /* o anúncio e a câmara ocupam o ecrã todo, sem barra em baixo */
-    el("barra").hidden = nome === "anuncio" || nome === "camara";
+    /* cada lado tem a sua barra; os outros ecrãs ocupam o telemóvel todo */
+    el("barra").hidden = !ECRAS_INQUILINO.includes(nome);
+    el("barra-senhorio").hidden = !ECRAS_SENHORIO.includes(nome);
 
     /* horas a branco nos ecrãs escuros */
-    vidro.classList.toggle("barra-clara", nome === "camara" || nome === "nota");
-    vidro.classList.toggle("fundo-sistema", ["casas", "candidaturas", "documentos"].includes(nome));
+    vidro.classList.toggle("barra-clara", ["entrar", "gerir", "candidato", "camara", "nota"].includes(nome));
+    vidro.classList.toggle("fundo-sistema", ["casas", "candidaturas", "documentos"].concat(ECRAS_SENHORIO).includes(nome));
 
     vidro.querySelectorAll(".barra button").forEach(function (botao) {
         const ativo = botao.dataset.ecra === nome;
@@ -63,9 +102,26 @@ function mostrarEcra(nome) {
     });
 }
 
+/* leva o teclado e os leitores de ecrã para o título do ecrã novo, se ele tiver id */
+function focarTitulo(nome) {
+    const titulo = el(nome + "-titulo");
+    if (titulo) titulo.focus({ preventScroll: true });
+}
+
+/* folha que sobe com um visto; o botão leva ao ecrã indicado */
+function mostrarSucesso(titulo, texto, botao, ecra) {
+    el("sucesso-titulo").textContent = titulo;
+    el("sucesso-texto").textContent = texto;
+    el("sucesso-botao").textContent = botao;
+    el("sucesso-botao").dataset.ecra = ecra;
+    el("sucesso").hidden = false;
+    focarTitulo("sucesso");
+}
+
 vidro.querySelectorAll("[data-ecra]").forEach(function (botao) {
     botao.addEventListener("click", function () {
         mostrarEcra(botao.dataset.ecra);
+        focarTitulo(botao.dataset.ecra);
     });
 });
 
@@ -83,7 +139,8 @@ function desenharCasas() {
 
     const procura = simplificar(el("procura").value.trim());
 
-    const visiveis = CASAS.filter(function (casa) {
+    const visiveis = casas.filter(function (casa) {
+        if (casa.arrendada || casa.retirada) return false;
         const tipoCerto = tipoEscolhido === "todas" || casa.tipo === tipoEscolhido;
         const textoCerto = simplificar(casa.nome + " " + casa.local).includes(procura);
         return tipoCerto && textoCerto;
@@ -99,7 +156,7 @@ function desenharCasas() {
         return '<button type="button" class="casa-cartao" data-casa="' + casa.id + '">'
             + '<span class="casa-foto"><img src="' + casa.imagem + '" alt="">' + selo + "</span>"
             + '<span class="casa-linha"><span>' + casa.nome + "</span><span>" + casa.renda + "</span></span>"
-            + '<span class="casa-sub"><span>' + casa.local + "</span><span>por mês</span></span>"
+            + '<span class="casa-sub"><span>' + seguro(casa.local) + "</span><span>por mês</span></span>"
             + "</button>";
     }).join("");
 
@@ -143,7 +200,7 @@ filtros.forEach(function (filtro) {
 
 function abrirAnuncio(id) {
 
-    casaAberta = CASAS.find(function (casa) { return casa.id === id; });
+    casaAberta = casas.find(function (casa) { return casa.id === id; });
 
     ["nome", "local", "quartos", "area", "renda", "texto"].forEach(function (campo) {
         el("anuncio-" + campo).textContent = casaAberta[campo];
@@ -152,7 +209,9 @@ function abrirAnuncio(id) {
     el("anuncio-foto").src = casaAberta.imagem;
 
     const falta = casaAberta.minima - nota;
-    const jaEnviada = candidaturas.includes(casaAberta);
+    const jaEnviada = candidatos.some(function (candidato) {
+        return candidato.meu && candidato.casa === id;
+    });
 
     el("regua").classList.toggle("falta", falta > 0);
     el("regua-nota").style.width = nota + "%";
@@ -177,33 +236,50 @@ function abrirAnuncio(id) {
 
 function desenharCandidaturas() {
 
+    /* quantas fases já passaram em cada estado */
+    const FASE = { enviada: 1, vista: 2, aceite: 3, recusada: 3 };
+
     /* as novas ficam em cima; a última é um exemplo que já lá estava */
-    const lista = candidaturas.map(function (casa) {
-        return { nome: casa.nome, local: casa.local, renda: casa.renda, imagem: casa.imagem, fase: 1 };
+    const lista = candidatos.filter(function (candidato) {
+        return candidato.meu;
+    }).map(function (candidato) {
+        const casa = casas.find(function (casa) { return casa.id === candidato.casa; });
+        return { nome: casa.nome, local: casa.local, renda: casa.renda, imagem: casa.imagem, estado: candidato.estado };
     }).reverse();
 
-    lista.push({ nome: "Estúdio T0", local: "Benavente", renda: "480 €", imagem: "img/casas/samora.jpg", fase: 2 });
+    lista.push({ nome: "Estúdio T0", local: "Benavente", renda: "480 €", imagem: "img/casas/samora.jpg", estado: "vista" });
 
     el("lista-candidaturas").innerHTML = lista.map(function (item) {
 
-        const fases = ["Enviada", "Vista", "Resposta"].map(function (fase, posicao) {
-            return "<li" + (posicao < item.fase ? ' class="feita"' : "") + ">" + fase + "</li>";
+        /* a última fase passa a "Aceite" ou "Recusada" quando o senhorio responde */
+        let resposta = "Resposta";
+        if (item.estado === "aceite") resposta = "Aceite";
+        if (item.estado === "recusada") resposta = "Recusada";
+
+        const fases = ["Enviada", "Vista", resposta].map(function (fase, posicao) {
+            return "<li" + (posicao < FASE[item.estado] ? ' class="feita"' : "") + ">" + fase + "</li>";
         }).join("");
 
-        return '<article class="candidatura"><div class="candidatura-topo">'
+        return '<article class="candidatura ' + item.estado + '"><div class="candidatura-topo">'
             + '<img src="' + item.imagem + '" alt="">'
-            + "<div><b>" + item.nome + "</b><small>" + item.local + ", " + item.renda + " por mês</small></div>"
+            + "<div><b>" + item.nome + "</b><small>" + seguro(item.local) + ", " + item.renda + " por mês</small></div>"
             + '</div><ol class="fases">' + fases + "</ol></article>";
     }).join("");
 }
 
 el("candidatar").addEventListener("click", function () {
 
-    candidaturas.push(casaAberta);
-    desenharCandidaturas();
+    /* entra na mesma lista que o senhorio vê */
+    candidatos.push({
+        id: "meu-" + casaAberta.id, casa: casaAberta.id, nome: nomes.inquilino, cor: "#A6E0D4",
+        esforco: PONTOS.esforco, recibos: true, contrato: true, irs: irsEntregue,
+        estado: "enviada", meu: true
+    });
 
-    el("sucesso").hidden = false;
-    el("sucesso-titulo").focus({ preventScroll: true });
+    atualizarListas();
+    abrirAnuncio(casaAberta.id);     /* o botão passa a "Já enviada" */
+
+    mostrarSucesso("Candidatura enviada", "O senhorio já a recebeu, com a sua nota de " + nota + " pontos.", "Ver candidaturas", "candidaturas");
 
     if (casaAberta.id === "cascais") marcarPasso(3);
 });
@@ -240,6 +316,13 @@ el("disparar").addEventListener("click", function () {
 
         irsEntregue = true;
         atualizarIrs();
+
+        /* as candidaturas já enviadas também ficam com o IRS */
+        candidatos.forEach(function (candidato) {
+            if (candidato.meu) candidato.irs = true;
+        });
+        atualizarListas();
+
         mostrarEcra("nota");
         subirNota(nota + PONTOS_IRS);
         marcarPasso(2);
@@ -294,6 +377,7 @@ function subirNota(final) {
 
 /* -----------------------------------------------------
    7. PERCURSO EM TRÊS PASSOS
+   Passos 1 a 3 para o inquilino, 4 a 6 para o senhorio.
    Cada passo leva ao ecrã certo e fica com um visto
    quando é feito, seja por aqui ou pelo telemóvel.
 ----------------------------------------------------- */
@@ -307,40 +391,121 @@ function marcarPasso(numero) {
 
 function desenharPercurso() {
 
-    let encontrouAtual = false;
+    document.querySelectorAll(".percurso").forEach(function (lista) {
 
-    passos.forEach(function (botao) {
+        let encontrouAtual = false;
 
-        const linha = botao.parentElement;
-        const feito = passosFeitos.includes(Number(botao.dataset.passo));
-        const agora = !feito && !encontrouAtual;
+        lista.querySelectorAll("[data-passo]").forEach(function (botao) {
 
-        if (agora) encontrouAtual = true;
+            const linha = botao.parentElement;
+            const feito = passosFeitos.includes(Number(botao.dataset.passo));
+            const agora = !feito && !encontrouAtual;
 
-        linha.classList.toggle("feito", feito);
-        linha.classList.toggle("agora", agora);
+            if (agora) encontrouAtual = true;
+
+            linha.classList.toggle("feito", feito);
+            linha.classList.toggle("agora", agora);
+        });
     });
 }
 
-passos.forEach(function (botao) {
-
-    botao.addEventListener("click", function () {
-
-        if (botao.dataset.passo === "2") {
-            if (irsEntregue) {
-                mostrarEcra("documentos");
-            } else {
-                abrirCamara();
-            }
+/* o que faz cada passo quando se carrega nele */
+const ACOES_PASSOS = {
+    1: function () { abrirAnuncio("cascais"); },
+    2: function () { irsEntregue ? mostrarEcra("documentos") : abrirCamara(); },
+    3: function () { abrirAnuncio("cascais"); },
+    4: function () { prepararFormulario(null); },
+    5: function () { mostrarEcra("candidatos"); },
+    6: function () {
+        /* abre o melhor candidato que ainda não tem resposta */
+        const porResponder = candidatos.find(function (candidato) {
+            const casa = casas.find(function (casa) { return casa.id === candidato.casa; });
+            return casa.doSenhorio && !casa.arrendada && !casa.retirada
+                && candidatosDe(casa).includes(candidato) && candidato.estado !== "recusada";
+        });
+        if (porResponder) {
+            abrirCandidato(porResponder.id);
         } else {
-            abrirAnuncio("cascais");
+            mostrarEcra("candidatos");
         }
+    }
+};
+
+passos.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+        ACOES_PASSOS[botao.dataset.passo]();
     });
 });
 
 
 /* -----------------------------------------------------
-   8. COMEÇAR DO ZERO
+   8. ENTRAR, CRIAR CONTA E SAIR
+   É uma demonstração: não verifica nem guarda nada.
+   Na versão final, o email e a palavra-passe são
+   confirmados no servidor.
+----------------------------------------------------- */
+
+const PERFIS = {
+    inquilino: { nome: "Rogério", email: "rogerio@exemplo.pt", ecra: "casas", nota: "Conta de exemplo: já vem com dois documentos entregues." },
+    senhorio: { nome: "Helena", email: "helena@exemplo.pt", ecra: "anuncios", nota: "Conta de exemplo: já vem com uma casa anunciada." }
+};
+
+let perfil = "inquilino";
+let nomes = {};              /* nome de cada um, escrito em "Olá, ..." */
+
+const botoesPerfil = document.querySelectorAll("[data-perfil]");
+
+/* a escolha vale para os dois ecrãs: entrar e criar conta */
+function escolherPerfil(novo) {
+
+    perfil = novo;
+
+    botoesPerfil.forEach(function (botao) {
+        const ativo = botao.dataset.perfil === novo;
+        botao.classList.toggle("ativo", ativo);
+        botao.setAttribute("aria-pressed", ativo);
+    });
+
+    document.querySelectorAll("[data-email]").forEach(function (campo) {
+        campo.value = PERFIS[novo].email;
+    });
+
+    el("registar-nome").value = PERFIS[novo].nome;
+    el("registar-nota").textContent = PERFIS[novo].nota;
+
+    /* ao lado do telemóvel aparece o percurso deste perfil */
+    el("percurso-inquilino").hidden = novo !== "inquilino";
+    el("percurso-senhorio").hidden = novo !== "senhorio";
+}
+
+botoesPerfil.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+        escolherPerfil(botao.dataset.perfil);
+    });
+});
+
+function escreverNomes() {
+    el("ola-nome").textContent = nomes.inquilino;
+    el("ola-senhorio").textContent = nomes.senhorio;
+}
+
+/* o inquilino vai para as casas, o senhorio vai para os seus anúncios */
+function entrarNaConta() {
+    escreverNomes();
+    mostrarEcra(PERFIS[perfil].ecra);
+    focarTitulo(PERFIS[perfil].ecra);
+}
+
+el("entrar").addEventListener("click", entrarNaConta);
+
+el("registar").addEventListener("click", function () {
+    nomes[perfil] = el("registar-nome").value.trim() || PERFIS[perfil].nome;
+    entrarNaConta();
+});
+
+
+/* -----------------------------------------------------
+   9. COMEÇAR DO ZERO
    Serve ao abrir a página e no botão "Recomeçar".
 ----------------------------------------------------- */
 
@@ -351,18 +516,25 @@ function recomecar() {
 
     nota = NOTA_INICIAL;
     irsEntregue = false;
-    candidaturas = [];
+    nomes = { inquilino: PERFIS.inquilino.nome, senhorio: PERFIS.senhorio.nome };
+
+    /* cópias novas, para as listas do casas.js ficarem sempre iguais */
+    casas = CASAS.map(function (casa) { return Object.assign({}, casa); });
+    candidatos = CANDIDATOS.map(function (candidato) { return Object.assign({}, candidato); });
+
     passosFeitos = [];
     el("procura").value = "";
 
     escreverNota(nota);
     atualizarIrs();
     escolherTipo("todas");
-    desenharCandidaturas();
+    atualizarListas();
     desenharPercurso();
-    mostrarEcra("casas");
+    escreverNomes();
+    escolherPerfil(perfil);
+    mostrarEcra("entrar");
 }
 
 el("recomecar").addEventListener("click", recomecar);
 
-recomecar();
+/* a primeira vez é chamada no fim do js/senhorio.js */
