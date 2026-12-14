@@ -30,6 +30,7 @@ const TEXTOS = {
     "A empresa": ["The company", "L'entreprise", "La empresa"],
     "A aplicação": ["The app", "L'application", "La aplicación"],
     "Descarregar app": ["Download app", "Télécharger l'app", "Descargar app"],
+    "Menu": ["Menu", "Menu", "Menú"],
     "Modo escuro": ["Dark mode", "Mode sombre", "Modo oscuro"],
     "Idioma": ["Language", "Langue", "Idioma"],
     "Logótipo HomeTrust": ["HomeTrust logo", "Logo HomeTrust", "Logotipo de HomeTrust"],

@@ -1,11 +1,12 @@
 /* =====================================================
-   SCRIPT DO SITE (usado nas duas páginas)
+   SCRIPT DO SITE (usado nas três páginas)
    1. Marcar no header a secção que está a ser vista
    2. Separadores "Sou inquilino / Sou senhorio"
    3. Animações ao fazer scroll
    4. Passos que se desenham
    5. Números a contar
    6. Sombra do header
+   7. Menu nos ecrãs pequenos
 ===================================================== */
 
 
@@ -223,3 +224,34 @@ function atualizarCabecalho() {
 
 window.addEventListener("scroll", atualizarCabecalho);
 atualizarCabecalho();
+
+
+/* -----------------------------------------------------
+   7. MENU NOS ECRÃS PEQUENOS
+   O botão das três riscas abre e fecha o menu. No
+   computador o botão está escondido (css/responsivo.css).
+----------------------------------------------------- */
+
+const menu = document.getElementById("menu");
+const botaoMenu = document.getElementById("botao-menu");
+
+function abrirMenu(aberto) {
+    menu.classList.toggle("aberto", aberto);
+    botaoMenu.setAttribute("aria-expanded", aberto);
+}
+
+botaoMenu.addEventListener("click", function () {
+    abrirMenu(!menu.classList.contains("aberto"));
+});
+
+/* fecha ao escolher um link, ao carregar fora e na tecla Esc */
+document.addEventListener("click", function (evento) {
+    if (evento.target.closest("#menu a") || !evento.target.closest("#menu, #botao-menu")) abrirMenu(false);
+});
+
+document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape" && menu.classList.contains("aberto")) {
+        abrirMenu(false);
+        botaoMenu.focus();
+    }
+});

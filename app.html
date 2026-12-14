@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Site pensado só para computador -->
-    <meta name="viewport" content="width=1280">
+    <!-- A página ocupa a largura do aparelho: computador, tablet ou telemóvel (css/responsivo.css) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description" content="HomeTrust - aplicação em desenvolvimento. Experimente a demonstração.">
 
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/telemovel.css">
     <link rel="stylesheet" href="css/app.css">
     <link rel="stylesheet" href="css/tema.css">
+    <link rel="stylesheet" href="css/responsivo.css">
 
     <script src="js/tema.js"></script>
 </head>
@@ -65,12 +66,13 @@
             <span>Home<b>Trust</b></span>
         </a>
 
-        <nav class="menu">
+        <nav class="menu" id="menu">
             <a href="index.html#como-funciona">Como funciona</a>
             <a href="index.html#fiabilidade">Fiabilidade</a>
             <a href="index.html#funcionalidades">Funcionalidades e serviços</a>
             <a href="index.html#planos">Planos</a>
             <a href="empresa.html" class="menu-pagina">A empresa</a>
+            <a href="app.html" class="menu-app">Descarregar app</a>
         </nav>
 
         <!-- Modo claro/escuro (js/tema.js) e idioma (js/idiomas.js) -->
@@ -91,6 +93,11 @@
                     <button type="button" data-idioma="es" lang="es-ES">Español</button>
                 </div>
             </details>
+            <!-- só aparece em ecrãs pequenos: abre o menu (js/script.js) -->
+            <button type="button" class="opcao botao-menu" id="botao-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <svg class="icone menu-abrir" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="icone menu-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
         </div>
 
         <a href="app.html" aria-current="page" class="botao botao-escuro botao-pequeno">

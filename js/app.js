@@ -443,6 +443,9 @@ const ACOES_PASSOS = {
 passos.forEach(function (botao) {
     botao.addEventListener("click", function () {
         ACOES_PASSOS[botao.dataset.passo]();
+
+        /* nos ecrãs pequenos o telemóvel está por baixo dos passos: desce até lá */
+        if (window.innerWidth <= 1000) document.querySelector(".palco").scrollIntoView();
     });
 });
 

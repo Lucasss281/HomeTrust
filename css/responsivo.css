@@ -1,0 +1,340 @@
+/* =====================================================
+   ECRÃS PEQUENOS (usado nas três páginas)
+
+   O site foi desenhado primeiro para o computador. Aqui estão
+   só as diferenças, do ecrã maior para o mais pequeno:
+   1. Até 1260px: portátil pequeno e tablet deitado
+   2. Até 1000px: tablet ao alto
+   3. Até 600px: telemóvel
+
+   Um telemóvel apanha os três blocos, um a seguir ao outro.
+   Este ficheiro é o último a carregar, para poder mudar os outros.
+===================================================== */
+
+
+/* no computador não faz falta: o menu está sempre à vista */
+.botao-menu,
+.menu .menu-app { display: none; }
+
+
+/* =====================================================
+   1. PORTÁTIL PEQUENO E TABLET DEITADO
+===================================================== */
+
+@media (max-width: 1260px) {
+
+    :root { --margem: 40px; }
+
+    .cabecalho-dentro { padding: 0 var(--margem); }
+    .rodape-dentro { padding: 64px var(--margem) 0; }
+
+    /* --- Menu: passa a uma lista por baixo do header --- */
+
+    .opcoes { margin-left: auto; }
+    .opcao { min-width: 44px; height: 44px; }     /* tamanho bom para o dedo */
+
+    .botao-menu { display: flex; }
+    .botao-menu .menu-fechar,
+    .botao-menu[aria-expanded="true"] .menu-abrir { display: none; }
+    .botao-menu[aria-expanded="true"] .menu-fechar { display: block; }
+
+    .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 8px var(--margem) 16px;
+        border-bottom: 1px solid var(--linha);
+        background: var(--fundo);
+        box-shadow: var(--sombra);
+    }
+
+    .menu.aberto { display: block; animation: subir 0.25s ease-out; }
+
+    .menu a,
+    .menu .menu-pagina {
+        display: block;
+        padding: 14px 0;
+        border: 0;
+        border-bottom: 1px solid var(--linha);
+        font-size: 17px;
+    }
+
+    .menu a:last-child { border-bottom: 0; }
+    .menu a::after { display: none; }             /* a risca menta é só do computador */
+    .menu .menu-app { display: none; }            /* só no telemóvel, ver a parte 3 */
+
+    /* --- Página inicial --- */
+
+    .casa-barra { grid-template-columns: auto 1fr 224px; }
+    .placa { padding: 14px 20px 12px; }
+    .placa-nome { width: 180px; }
+    .documentos { flex-wrap: wrap; margin: 0 20px; }
+    .cartao-candidatura { padding: 14px 16px; }
+    .fiabilidade { gap: 56px; }
+
+    /* --- Página da app --- */
+
+    .inicio-app { grid-template-columns: 1fr 430px; gap: 40px; }
+    .inicio-app h1 { font-size: 46px; }
+    .senhorio { margin: 72px var(--margem); padding: 0 48px; gap: 40px; }
+}
+
+
+/* =====================================================
+   2. TABLET AO ALTO
+   As colunas passam a ficar umas por baixo das outras.
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .bloco { padding: 72px var(--margem); }
+
+    .inicio,
+    .inicio-app,
+    .inicio-foto,
+    .inicio-empresa { grid-template-columns: 1fr; gap: 40px; }
+
+    /* --- Página inicial --- */
+
+    /* o texto ocupa a largura toda: o escuro também tem de ocupar */
+    .inicio-foto::before {
+        background: linear-gradient(rgba(11, 34, 48, 0.88), rgba(11, 34, 48, 0.72) 55%, rgba(11, 34, 48, 0.4));
+    }
+
+    /* "Arrenda-se", dados, documentos e nota, de cima para baixo */
+    .casa-barra { grid-template-columns: 1fr; }
+    .placa-topo,
+    .placa,
+    .documentos,
+    .cartao-candidatura { grid-area: auto; }
+    .placa-topo { padding: 8px 20px; place-items: center start; }
+    .placa-nome { width: 200px; }
+    .cartao-candidatura { padding: 18px 20px 22px; }
+
+    /* passos: dois por linha e sem a risca a ligar */
+    .linha-passos { grid-template-columns: 1fr 1fr; }
+    .linha-passos li::after { display: none; }
+
+    .fiabilidade { grid-template-columns: 1fr; justify-items: center; }
+
+    .destaques div { padding: 0 24px; }
+    .funcoes { grid-template-columns: 1fr 1fr; }
+
+    .planos th,
+    .planos td { padding: 14px 10px; }
+    .planos .linha-botoes td { padding: 18px 8px; }
+    .planos .linha-botoes .botao { padding: 12px 8px; font-size: 14px; text-align: center; }
+    .planos .preco { font-size: 25px; }
+
+    .rodape-cima { grid-template-columns: 1fr 1fr; gap: 40px; }
+
+    /* --- Página da app --- */
+
+    .inicio-app h1 { font-size: 54px; }
+    .percurso { max-width: none; }
+    .palco { scroll-margin-top: 90px; }           /* o header não tapa o telemóvel */
+
+    /* aqui há altura que chegue: os telemóveis ficam no tamanho normal */
+    .palco .telemovel,
+    .fiabilidade .telemovel { zoom: 1; }
+
+    .senhorio {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0;
+        height: auto;
+        padding: 48px 40px 0;
+    }
+
+    .telemovel-cortado { height: 500px; margin: 40px 0 -60px; }
+
+    /* --- Página da empresa --- */
+
+    .area { padding: 28px; }
+    .projeto { grid-template-columns: 1fr; gap: 32px; }
+    .projeto-logo { max-width: 300px; }
+    .bloco-foto {
+        background:
+            linear-gradient(rgba(11, 34, 48, 0.88), rgba(11, 34, 48, 0.88)),
+            url("../img/casas/cascais.jpg") center / cover;
+    }
+    .equipa { grid-template-columns: 1fr; gap: 16px; }
+}
+
+
+/* =====================================================
+   3. TELEMÓVEL
+===================================================== */
+
+@media (max-width: 600px) {
+
+    :root { --margem: 16px; }
+
+    html { scroll-padding-top: 24px; }
+    body { font-size: 16px; }
+
+    /* vw é a largura do ecrã: o título encolhe nos telemóveis estreitos */
+    .inicio h1,
+    .inicio-app h1,
+    .inicio-foto h1 { font-size: clamp(32px, 10.5vw, 42px); letter-spacing: -1px; }
+    h2 { font-size: 28px; }
+
+    .bloco { padding: 56px var(--margem); }
+    .bloco-cabecalho { margin-bottom: 28px; padding-bottom: 20px; }
+
+    /* botões à largura toda, uns por baixo dos outros */
+    .botoes { flex-direction: column; margin-top: 24px; }
+    .botao { justify-content: center; text-align: center; }
+
+    /* --- Header --- */
+
+    .cabecalho-dentro { height: 64px; gap: 8px; }
+    .logo { gap: 8px; font-size: 21px; }
+    .logo img { width: 34px; }
+    .logo-domyra img { width: auto; height: 26px; }
+
+    /* "Descarregar app" passa do header para o menu */
+    .cabecalho .botao-pequeno { display: none; }
+    .menu .menu-app { display: block; color: var(--acao); font-weight: 700; }
+    .idiomas summary .icone { display: none; }
+
+    /* --- Página inicial --- */
+
+    .inicio { padding-top: 32px; }
+    .inicio-sub { font-size: 17px; }
+    .inicio-foto { gap: 28px; padding-top: 40px; padding-bottom: 24px; }
+
+    .miniaturas { gap: 8px; align-self: auto; }
+    .miniaturas button { flex: 1; width: auto; height: 80px; }
+    .miniaturas span { padding: 16px 6px 4px; font-size: 12px; }
+
+    .placa { display: block; padding: 16px 20px; }
+    .placa-nome { width: auto; margin-bottom: 14px; }
+    .placa-dados { grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .documentos { gap: 8px; padding: 14px 0 18px; }
+    .documentos legend { width: 100%; margin: 0; }   /* ocupa uma linha só para si */
+    .documentos label { min-height: 42px; }
+
+    .separadores { display: flex; margin-bottom: 28px; }
+    .separador { flex: 1; justify-content: center; min-height: 44px; padding: 10px 6px; font-size: 15px; }
+
+    /* passos: número à esquerda, título e texto à direita */
+    .linha-passos { grid-template-columns: 1fr; gap: 24px; }
+    .linha-passos li { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; }
+    .linha-passos .passo-num { grid-row: 1 / 3; margin: 0; }
+
+    .passos-nota li { gap: 16px; padding: 24px 0; }
+    .passos-nota b { font-size: 19px; }
+
+    .criterios-titulo { margin-top: 48px; }
+    .criterios { grid-template-columns: 1fr; gap: 36px; }
+    .nivel { padding: 12px; font-size: 14px; }
+
+    .destaques { grid-template-columns: 1fr; gap: 28px; padding: 56px var(--margem); }
+    .destaques div { padding: 0; }
+    .destaques div + div { padding-top: 28px; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+
+    /* cartões baixos: o ícone fica ao lado do texto */
+    .funcoes { grid-template-columns: 1fr; }
+    .funcoes li { position: relative; padding: 20px 18px 20px 62px; }
+    .funcoes .icone { position: absolute; left: 20px; top: 22px; }
+
+    /* --- Planos: em cada linha, o nome por cima e os três planos por baixo --- */
+
+    .planos tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .planos th,
+    .planos td { padding: 10px 6px 14px; font-size: 14px; }
+
+    .planos th:first-child,
+    .planos td:first-child {
+        grid-column: 1 / -1;
+        width: auto;
+        padding: 12px 16px 2px;
+        border-bottom: 0;
+        font-size: 14px;
+    }
+
+    .planos .linha-botoes td:first-child { display: none; }
+    .planos thead th { padding-top: 36px; font-size: 19px; }
+    .planos thead .planos-para { padding: 16px 16px 8px; }
+    .planos thead small { font-size: 12px; line-height: 1.35; }
+    .planos .selo { font-size: 11px; padding: 2px 7px; }
+    .planos .preco { font-size: 20px; }
+    .planos .preco span { display: block; font-size: 13px; }
+    .planos .linha-botoes td { padding: 14px 5px 16px; }
+    .planos .linha-botoes .botao { min-height: 56px; padding: 8px 4px; font-size: 13px; line-height: 1.25; }
+
+    .faixa-inquilino { gap: 14px; padding: 16px; }
+    .faixa-inquilino p { font-size: 15px; }
+    .faixa-preco { font-size: 24px; white-space: nowrap; }
+
+    /* --- Telemóveis desenhados: quase à largura do ecrã --- */
+
+    .telemovel,
+    .fiabilidade .telemovel { width: 100%; max-width: 368px; }
+    .fiabilidade .telemovel { height: 760px; }
+
+    /* telemóveis estreitos: os botões passam para a linha de baixo */
+    .vidro .filtros { flex-wrap: wrap; overflow: visible; }
+    .vidro .candidatos { padding: 10px 12px; }
+    .candidato { gap: 10px; padding: 10px; }
+    .candidato-nome { min-width: 0; overflow-wrap: anywhere; }
+
+    /* com menos de 16px o iPhone aumenta a página ao tocar num campo */
+    .vidro input { font-size: 16px; }
+
+    /* --- Página da app --- */
+
+    .inicio-app { gap: 28px; }
+    .percurso { margin-top: 20px; }
+    .percurso button { padding: 12px; }
+
+    /* o fundo escuro vai de um lado ao outro do ecrã */
+    .palco {
+        margin: 0 calc(var(--margem) * -1);
+        padding: 20px 8px;
+        border-radius: 0;
+        scroll-margin-top: 64px;
+    }
+
+    .palco .telemovel { height: clamp(620px, calc(100vh - 104px), 760px); }
+
+    .senhorio { margin: 48px var(--margem); padding: 36px 16px 0; border-radius: 24px; }
+    .senhorio .botoes { align-items: stretch; }
+    .senhorio-texto h2 { font-size: 30px; }
+    .senhorio-texto > p { font-size: 16px; }
+
+    /* --- Página da empresa --- */
+
+    .inicio-empresa { padding-top: 48px; padding-bottom: 48px; }
+    .ficha { padding: 4px 20px; }
+    .ficha div { padding: 14px 0; }
+    .ficha dd { font-size: 17px; }
+    .areas { grid-template-columns: 1fr; gap: 16px; }
+    .area { padding: 24px 20px; }
+    .area h3 { font-size: 24px; }
+    .projeto-logo { max-width: 200px; padding: 16px; }
+    .projeto h2 { font-size: 30px; }
+    .projeto p { font-size: 16px; }
+    .equipa article { padding: 18px; }
+
+    /* --- Rodapé --- */
+
+    .rodape-dentro { padding-top: 48px; }
+    .rodape-cima { gap: 32px 16px; padding-bottom: 32px; }
+    .rodape-marca,
+    .rodape-coluna:last-child { grid-column: 1 / -1; }
+    .rodape li { padding: 8px 0; }                /* mais espaço entre links, para o dedo */
+    .rodape-baixo { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+
+
+/* telemóveis muito estreitos: header mais apertado */
+@media (max-width: 350px) {
+    .cabecalho .logo { gap: 6px; font-size: 18px; }
+    .cabecalho .logo img { width: 30px; }
+    .cabecalho .logo-domyra img { width: auto; height: 22px; }
+    .cabecalho .opcao { min-width: 40px; padding: 0 8px; }
+}
