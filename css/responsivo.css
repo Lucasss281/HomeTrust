@@ -243,7 +243,10 @@
 
     /* --- Planos: em cada linha, o nome por cima e os três planos por baixo --- */
 
-    .planos tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .planos,
+    .planos thead,
+    .planos tbody { display: block; }
+    .planos tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .planos th,
     .planos td { padding: 10px 6px 14px; font-size: 14px; }
 
