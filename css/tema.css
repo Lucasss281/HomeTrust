@@ -1,0 +1,154 @@
+/* =====================================================
+   MODO ESCURO E BOTÕES DO HEADER (usado nas três páginas)
+   1. Cores do modo escuro
+   2. Acertos que só fazem falta no escuro
+   3. Botão claro / escuro
+   4. Escolha do idioma
+
+   O js/tema.js põe data-tema="escuro" no <html>. Quando isso
+   acontece, estas cores tomam o lugar das do css/estilo.css.
+===================================================== */
+
+
+/* =====================================================
+   1. CORES DO MODO ESCURO
+===================================================== */
+
+[data-tema="escuro"] {
+    color-scheme: dark;         /* barras de scroll e caixas de marcar escuras */
+
+    --fundo: #0F1A20;
+    --fundo-2: #14232A;
+    --texto: #E6EFF1;
+    --texto-suave: #A9BDC5;
+    --linha: #2F444E;
+    --menta-clara: #173A35;
+
+    --acao: #6FD0BD;            /* o verde do claro não se lia em cima do escuro */
+    --acao-hover: #0C5A4D;
+    --alta: #3FB89F;
+    --baixa: #F0907E;
+
+    --cabecalho: rgba(15, 26, 32, 0.94);
+    --cartao: #1C2E37;
+    --forte: #A6E0D4;
+    --sobre-forte: #0B2230;
+    --forte-hover: #D3F2EA;
+    --painel: #123848;
+    --rodape: #091217;
+    --realce: #1E5C50;
+    --faixa: #15413A;
+    --acao-fundo: #12786A;
+    --aviso: #40351A;
+    --aviso-texto: #F3D88C;
+    --cinza: #263B45;
+    --trilho: #35505C;
+    --contorno: #64808C;
+    --dica: #8CA3AE;
+    --app-fundo: #101C22;
+    --app-barra: #18282F;
+
+    --sombra: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =====================================================
+   2. ACERTOS
+===================================================== */
+
+/* o logótipo tem duas versões: uma para cada fundo */
+.logo .so-escuro,
+[data-tema="escuro"] .logo .so-claro { display: none; }
+[data-tema="escuro"] .logo .so-escuro { display: block; }
+
+/* no escuro a régua da nota precisa de um trilho mais visível */
+[data-tema="escuro"] .regua-linha { background: #0F1A20; }
+
+/* o segundo retrato da equipa confundia-se com o cartão */
+[data-tema="escuro"] .equipa article:nth-child(2) .foto { background: var(--acao-fundo); }
+
+
+/* =====================================================
+   3. BOTÃO CLARO / ESCURO
+===================================================== */
+
+/* os dois botões ficam juntos, à direita do menu */
+.opcoes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background: none;
+    color: var(--texto);
+    font: 700 14px var(--fonte-texto);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.opcao:hover { background: var(--cinza); }
+.opcao .icone { width: 18px; height: 18px; }
+
+/* mostra o modo para onde se muda: a lua no claro, o sol no escuro */
+.botao-tema .ic-sol,
+[data-tema="escuro"] .botao-tema .ic-lua { display: none; }
+[data-tema="escuro"] .botao-tema .ic-sol { display: block; }
+
+/* Troca de modo: desliga o desvanecer do browser, porque a animação
+   do círculo é feita no js/tema.js (função abrirCirculo) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+
+/* =====================================================
+   4. ESCOLHA DO IDIOMA
+   É um <details>: o browser já sabe abrir e fechar.
+===================================================== */
+
+.idiomas { position: relative; }
+
+.idiomas summary { list-style: none; }
+.idiomas summary::-webkit-details-marker { display: none; }
+
+.idiomas-lista {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    padding: 6px;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--cartao);
+    box-shadow: var(--sombra);
+}
+
+.idiomas-lista button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--texto);
+    font: 600 15px var(--fonte-texto);
+    text-align: left;
+    cursor: pointer;
+}
+
+.idiomas-lista button:hover { background: var(--cinza); }
+.idiomas-lista [aria-pressed="true"] { color: var(--acao); font-weight: 700; }
+.idiomas-lista [aria-pressed="true"]::after { content: "✓" / ""; }

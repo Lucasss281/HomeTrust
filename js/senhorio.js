@@ -4,7 +4,8 @@
    2. Anunciar e editar uma casa
    3. Lista de candidatos
    4. Um candidato: aceitar ou recusar
-   5. Abrir a página
+   5. Mudar de idioma
+   6. Abrir a página
 
    Usa as listas "casas" e "candidatos" do js/app.js, que
    são as mesmas do inquilino. Por isso uma casa anunciada
@@ -29,16 +30,16 @@ function desenharAnuncios() {
     el("lista-anuncios").innerHTML = casasDoSenhorio().map(function (casa) {
 
         const total = candidatosDe(casa).length;
-        let selo = total === 1 ? "1 candidato" : total + " candidatos";
-        if (total === 0) selo = "Sem candidatos";
-        if (casa.arrendada) selo = "Arrendada";
+        let selo = total === 1 ? t("1 candidato") : t("{n} candidatos", { n: total });
+        if (total === 0) selo = t("Sem candidatos");
+        if (casa.arrendada) selo = t("Arrendada");
 
         return '<button type="button" class="casa-cartao" data-casa="' + casa.id + '">'
             + '<span class="casa-foto"><img src="' + casa.imagem + '" alt=""><span class="selo-nota">' + selo + "</span></span>"
-            + '<span class="casa-linha"><span>' + casa.nome + "</span><span>" + casa.renda + "</span></span>"
-            + '<span class="casa-sub"><span>' + seguro(casa.local) + "</span><span>mínimo " + casa.minima + " pontos</span></span>"
+            + '<span class="casa-linha"><span>' + t(casa.nome) + "</span><span>" + preco(casa.renda) + "</span></span>"
+            + '<span class="casa-sub"><span>' + seguro(casa.local) + "</span><span>" + t("mínimo {n} pontos", { n: casa.minima }) + "</span></span>"
             + "</button>";
-    }).join("") || '<p class="sem-casas">Ainda não tem casas anunciadas.</p>';
+    }).join("") || '<p class="sem-casas">' + t("Ainda não tem casas anunciadas.") + "</p>";
 
     desenharTodosCandidatos();
 }
@@ -55,15 +56,15 @@ function abrirCasaGerida(id) {
     const lista = candidatosDe(casaGerida);
 
     el("gerir-foto").src = casaGerida.imagem;
-    el("gerir-titulo").textContent = casaGerida.nome;
+    el("gerir-titulo").textContent = t(casaGerida.nome);
     el("gerir-local").textContent = casaGerida.local + ", "
-        + (casaGerida.arrendada ? "arrendada" : "mínimo " + casaGerida.minima + " pontos");
+        + (casaGerida.arrendada ? t("arrendada") : t("mínimo {n} pontos", { n: casaGerida.minima }));
     el("editar").hidden = Boolean(casaGerida.arrendada);
 
     el("gerir-lista").innerHTML = lista.length
         ? lista.map(function (candidato) { return cartaoCandidato(candidato, "button"); }).join("")
-        : '<li class="sem-candidatos">Ainda não há candidatos. Só aparecem aqui inquilinos com '
-            + casaGerida.minima + " pontos ou mais.</li>";
+        : '<li class="sem-candidatos">'
+            + t("Ainda não há candidatos. Só aparecem aqui inquilinos com {n} pontos ou mais.", { n: casaGerida.minima }) + "</li>";
 
     mostrarEcra("gerir");
     focarTitulo("gerir");
@@ -98,7 +99,7 @@ function juntarFotografia(endereco) {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.value = endereco;
-    botao.setAttribute("aria-label", "A sua fotografia");
+    botao.setAttribute("aria-label", t("A sua fotografia"));
     botao.innerHTML = '<img src="' + endereco + '" alt="">';
     el("form-foto").insertBefore(botao, el("form-foto").querySelector("label"));
 }
@@ -117,8 +118,8 @@ function escreverMinima() {
     const minima = el("form-minima").value;
     el("form-minima-valor").textContent = minima;
     el("form-minima-frase").textContent = minima === "0"
-        ? "Recebe candidaturas de todos os inquilinos."
-        : "Só recebe candidaturas com " + minima + " pontos ou mais.";
+        ? t("Recebe candidaturas de todos os inquilinos.")
+        : t("Só recebe candidaturas com {n} pontos ou mais.", { n: minima });
 }
 
 el("form-minima").addEventListener("input", escreverMinima);
@@ -134,12 +135,18 @@ function soNumeros(texto) {
     return Number(texto.replace(/\D/g, ""));
 }
 
+/* textos do formulário que mudam (também serve ao trocar de idioma) */
+function escreverFormulario() {
+    el("publicar-titulo").textContent = t(casaAEditar ? "Editar anúncio" : "Anunciar casa");
+    el("publicar").textContent = t(casaAEditar ? "Guardar alterações" : "Publicar anúncio");
+    escreverMinima();
+    ["form-local", "form-renda", "form-area"].forEach(function (id) { mostrarErro(id, ""); });
+}
+
 function prepararFormulario(casa) {
 
     casaAEditar = casa;
 
-    el("publicar-titulo").textContent = casa ? "Editar anúncio" : "Anunciar casa";
-    el("publicar").textContent = casa ? "Guardar alterações" : "Publicar anúncio";
     el("retirar").hidden = !casa;
 
     /* "Casa térrea T1" separa-se em "Casa térrea" e "T1" */
@@ -151,9 +158,7 @@ function prepararFormulario(casa) {
     el("form-renda").value = casa ? soNumeros(casa.renda) : "";
     el("form-area").value = casa ? parseInt(casa.area) : "";
     el("form-minima").value = casa ? casa.minima : 70;
-    escreverMinima();
-
-    ["form-local", "form-renda", "form-area"].forEach(function (id) { mostrarErro(id, ""); });
+    escreverFormulario();
 
     mostrarEcra("publicar");
     focarTitulo("publicar");
@@ -171,9 +176,9 @@ el("publicar").addEventListener("click", function () {
     const renda = soNumeros(el("form-renda").value);
     const area = soNumeros(el("form-area").value);
 
-    mostrarErro("form-local", local ? "" : "Escreva a localidade.");
-    mostrarErro("form-renda", renda > 0 ? "" : "Escreva a renda.");
-    mostrarErro("form-area", area > 0 ? "" : "Escreva a área.");
+    mostrarErro("form-local", local ? "" : t("Escreva a localidade."));
+    mostrarErro("form-renda", renda > 0 ? "" : t("Escreva a renda."));
+    mostrarErro("form-area", area > 0 ? "" : t("Escreva a área."));
 
     const campoErrado = el("ecra-publicar").querySelector('[aria-invalid="true"]');
     if (campoErrado) {
@@ -206,12 +211,11 @@ el("publicar").addEventListener("click", function () {
 
         dados.id = "nova" + casas.length;
         dados.doSenhorio = true;
-        dados.texto = nome + " em " + local + ", com " + area + " m².";
         casas.unshift(dados);                   /* a mais recente fica em primeiro */
 
         atualizarListas();
         mostrarEcra("anuncios");
-        mostrarSucesso("Anúncio publicado", "A casa já aparece na procura dos inquilinos.", "Ver os meus anúncios", "anuncios");
+        mostrarSucesso(t("Anúncio publicado"), t("A casa já aparece na procura dos inquilinos."), t("Ver os meus anúncios"), "anuncios");
         marcarPasso(4);
     }
 });
@@ -234,9 +238,9 @@ function cartaoCandidato(candidato, etiqueta, frase) {
     const documentos = [candidato.recibos, candidato.contrato, candidato.irs].filter(Boolean).length;
     const nota = notaDe(candidato);
 
-    frase = frase || documentos + " documentos verificados";
-    if (candidato.estado === "aceite") frase = "Aceite";
-    if (candidato.estado === "recusada") frase = "Recusado";
+    frase = frase || t("{n} documentos verificados", { n: documentos });
+    if (candidato.estado === "aceite") frase = t("Candidato aceite");
+    if (candidato.estado === "recusada") frase = t("Candidato recusado");
 
     /* iniciais do nome: "Inês R." passa a "IR" */
     const iniciais = candidato.nome.split(" ").map(function (parte) { return parte[0]; }).join("").slice(0, 2).toUpperCase();
@@ -255,11 +259,11 @@ function desenharTodosCandidatos() {
 
     casasDoSenhorio().forEach(function (casa) {
         candidatosDe(casa).forEach(function (candidato) {
-            html += cartaoCandidato(candidato, "button", casa.tipo + " em " + casa.local);
+            html += cartaoCandidato(candidato, "button", t("{tipo} em {local}", { tipo: casa.tipo, local: casa.local }));
         });
     });
 
-    el("todos-candidatos").innerHTML = html || '<li class="sem-candidatos">Ainda não há candidatos.</li>';
+    el("todos-candidatos").innerHTML = html || '<li class="sem-candidatos">' + t("Ainda não há candidatos.") + "</li>";
 }
 
 ["gerir-lista", "todos-candidatos"].forEach(function (id) {
@@ -284,9 +288,9 @@ function abrirCandidato(id) {
     if (candidatoAberto.estado === "enviada") candidatoAberto.estado = "vista";
 
     el("candidato-titulo").textContent = candidatoAberto.nome;
-    el("candidato-casa").textContent = casa.nome + ", " + casa.local;
+    el("candidato-casa").textContent = t(casa.nome) + ", " + casa.local;
     el("candidato-nota").textContent = nota;
-    el("candidato-nivel").textContent = "Fiabilidade " + (nota >= 75 ? "alta" : nota >= 50 ? "média" : "baixa");
+    el("candidato-nivel").textContent = t(nota >= 75 ? "Fiabilidade alta" : nota >= 50 ? "Fiabilidade média" : "Fiabilidade baixa");
 
     /* os mesmos critérios que o inquilino vê na sua nota */
     el("candidato-parcelas").innerHTML = [
@@ -295,7 +299,7 @@ function abrirCandidato(id) {
         ["Contrato de trabalho", candidatoAberto.contrato ? PONTOS.contrato : 0, PONTOS.contrato],
         ["Liquidação de IRS", candidatoAberto.irs ? PONTOS.irs : 0, PONTOS.irs]
     ].map(function (linha) {
-        return "<li><span>" + linha[0] + "</span><b>" + linha[1] + "<small>/" + linha[2] + "</small></b>"
+        return "<li><span>" + t(linha[0]) + "</span><b>" + linha[1] + "<small>/" + linha[2] + "</small></b>"
             + '<i style="--cheio: ' + (linha[1] / linha[2] * 100) + '%"></i></li>';
     }).join("");
 
@@ -303,7 +307,7 @@ function abrirCandidato(id) {
     el("recusar").hidden = respondido;
     el("aceitar").hidden = respondido;
     el("candidato-estado").hidden = !respondido;
-    el("candidato-estado").textContent = candidatoAberto.estado === "aceite" ? "Candidato aceite" : "Candidato recusado";
+    el("candidato-estado").textContent = t(candidatoAberto.estado === "aceite" ? "Candidato aceite" : "Candidato recusado");
 
     atualizarListas();
     mostrarEcra("candidato");
@@ -331,20 +335,52 @@ el("aceitar").addEventListener("click", function () {
 
     atualizarListas();
     abrirCandidato(candidatoAberto.id);
-    mostrarSucesso("Candidato aceite", candidatoAberto.nome + " recebe a resposta na app. A casa sai da procura.", "Ver os meus anúncios", "anuncios");
+    mostrarSucesso(t("Candidato aceite"), t("{nome} recebe a resposta na app. A casa sai da procura.", { nome: candidatoAberto.nome }),
+        t("Ver os meus anúncios"), "anuncios");
     marcarPasso(6);
 });
 
 
 /* -----------------------------------------------------
-   5. ABRIR A PÁGINA
+   5. MUDAR DE IDIOMA
+   Desenha outra vez as listas e o ecrã que está aberto.
+   O aviso "idioma" é mandado pelo js/idiomas.js.
+----------------------------------------------------- */
+
+/* telemóvel mais abaixo na página, só para ver */
+function desenharExemplo() {
+    el("candidatos-exemplo").innerHTML = CANDIDATOS.map(function (candidato) {
+        return cartaoCandidato(candidato, "div");
+    }).join("");
+}
+
+/* ecrãs preenchidos pelo JavaScript e a função que os volta a escrever */
+const ESCREVER_ECRA = {
+    "ecra-anuncio": function () { abrirAnuncio(casaAberta.id); },
+    "ecra-camara": abrirCamara,
+    "ecra-publicar": escreverFormulario,
+    "ecra-gerir": function () { abrirCasaGerida(casaGerida.id); },
+    "ecra-candidato": function () { abrirCandidato(candidatoAberto.id); }
+};
+
+document.addEventListener("idioma", function () {
+
+    atualizarListas();
+    atualizarIrs();
+    desenharExemplo();
+    el("registar-nota").textContent = t(PERFIS[perfil].nota);
+    el("sucesso").hidden = true;
+
+    const aberto = vidro.querySelector(".ecra:not([hidden])").id;
+    if (ESCREVER_ECRA[aberto]) ESCREVER_ECRA[aberto]();
+});
+
+
+/* -----------------------------------------------------
+   6. ABRIR A PÁGINA
    Este ficheiro é o último a carregar, por isso é aqui
    que a demonstração começa (a função está no app.js).
 ----------------------------------------------------- */
 
-/* telemóvel mais abaixo na página, só para ver */
-el("candidatos-exemplo").innerHTML = CANDIDATOS.map(function (candidato) {
-    return cartaoCandidato(candidato, "div");
-}).join("");
-
+desenharExemplo();
 recomecar();

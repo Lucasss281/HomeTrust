@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="css/estilo.css">
     <link rel="stylesheet" href="css/telemovel.css">
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/tema.css">
+
+    <script src="js/tema.js"></script>
 </head>
 
 <body>
@@ -57,7 +60,8 @@
     <div class="cabecalho-dentro">
 
         <a href="index.html" class="logo">
-            <img src="img/logo-icone.png" alt="Logótipo HomeTrust">
+            <img class="so-claro" src="img/logo-icone.png" alt="Logótipo HomeTrust">
+            <img class="so-escuro" src="img/logo-icone-branco.png" alt="Logótipo HomeTrust">
             <span>Home<b>Trust</b></span>
         </a>
 
@@ -68,6 +72,26 @@
             <a href="index.html#planos">Planos</a>
             <a href="empresa.html" class="menu-pagina">A empresa</a>
         </nav>
+
+        <!-- Modo claro/escuro (js/tema.js) e idioma (js/idiomas.js) -->
+        <div class="opcoes">
+            <button type="button" class="opcao botao-tema" id="botao-tema" aria-label="Modo escuro" aria-pressed="false">
+                <svg class="icone ic-lua" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+                <svg class="icone ic-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.900l1.4 1.400M17.7 17.700l1.4 1.400M4.9 19.100l1.4-1.400M17.7 6.300l1.4-1.4"/></svg>
+            </button>
+            <details class="idiomas" id="idiomas">
+                <summary class="opcao" aria-label="Idioma">
+                    <svg class="icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c5 5.5 5 12.5 0 18-5-5.5-5-12.5 0-18Z"/></svg>
+                    <span id="idioma-atual">PT</span>
+                </summary>
+                <div class="idiomas-lista">
+                    <button type="button" data-idioma="pt" lang="pt-PT">Português</button>
+                    <button type="button" data-idioma="en" lang="en-GB">English (UK)</button>
+                    <button type="button" data-idioma="fr" lang="fr-FR">Français</button>
+                    <button type="button" data-idioma="es" lang="es-ES">Español</button>
+                </div>
+            </details>
+        </div>
 
         <a href="app.html" aria-current="page" class="botao botao-escuro botao-pequeno">
             <svg class="icone"><use href="#ic-descarregar"/></svg>
@@ -652,7 +676,7 @@
         <div class="rodape-baixo">
             <p>© 2026 HomeTrust · Uma solução <a href="empresa.html">DOMYRA</a></p>
             <p class="rodape-links"><span>Privacidade</span><span>Termos</span><span>Cookies</span></p>
-            <a href="#inicio" class="rodape-topo">Voltar ao topo ↑</a>
+            <a href="#top" class="rodape-topo">Voltar ao topo ↑</a>
         </div>
 
     </div>
@@ -660,6 +684,8 @@
 </footer>
 
 
+<script src="js/textos.js"></script>
+<script src="js/idiomas.js"></script>
 <script src="js/script.js"></script>
 <script src="js/casas.js"></script>
 <script src="js/app.js"></script>

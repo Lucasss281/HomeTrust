@@ -42,7 +42,6 @@
 .telemovel::after { top: 252px; height: 54px; }
 
 .vidro {
-    --app-fundo: #F3F6F5;
     position: relative;
     height: 100%;
     border-radius: 31px;
@@ -77,7 +76,7 @@
     height: 4px;
     margin-left: -52px;
     border-radius: 2px;
-    background: var(--escuro);
+    background: var(--texto);
     pointer-events: none;
 }
 
@@ -92,7 +91,7 @@
     align-items: center;
     height: 44px;
     padding: 0 20px 0 24px;
-    color: var(--escuro);
+    color: var(--texto);
     font-size: 14px;
     font-weight: 600;
     pointer-events: none;
@@ -168,7 +167,7 @@
     padding: 0 24px;
     border: 0;
     border-radius: 26px;
-    background: var(--acao);
+    background: var(--acao-fundo);
     color: #fff;
     font-size: 16px;
     font-weight: 700;
@@ -177,13 +176,13 @@
 
 .app-botao:hover { background: var(--acao-hover); }
 .app-botao:active { transform: scale(0.97); }
-.app-botao:disabled { background: #DCE5E2; color: #556B76; cursor: not-allowed; transform: none; }
+.app-botao:disabled { background: var(--trilho); color: var(--texto-suave); cursor: not-allowed; transform: none; }
 .app-botao[hidden] { display: none; }
 .app-botao-largo { width: 100%; }
 
 /* botão secundário, só com contorno */
-.app-botao-linha { background: none; border: 1px solid #7E949E; color: var(--texto); }
-.app-botao-linha:hover { background: #E0E8E5; }
+.app-botao-linha { background: none; border: 1px solid var(--contorno); color: var(--texto); }
+.app-botao-linha:hover { background: var(--cinza); }
 
 .redondo {
     position: absolute;
@@ -197,8 +196,8 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: #fff;
-    color: var(--escuro);
+    background: var(--cartao);
+    color: var(--texto);
     box-shadow: 0 6px 16px rgba(11, 34, 48, 0.2);
 }
 
@@ -220,7 +219,7 @@
     margin-bottom: 10px;
     padding: 14px;
     border-radius: 24px;
-    background: #fff;
+    background: var(--cartao);
     box-shadow: 0 2px 10px rgba(11, 34, 48, 0.05);
 }
 
@@ -249,13 +248,13 @@
     height: 28px;
     padding: 6px;
     border-radius: 50%;
-    background: var(--acao);
+    background: var(--acao-fundo);
     color: #fff;
     stroke-width: 3.5;
 }
 
-.papeis .em-falta { background: #FFF1C9; box-shadow: none; }
-.papeis .em-falta small { color: #6B4B00; }
+.papeis .em-falta { background: var(--aviso); box-shadow: none; }
+.papeis .em-falta small { color: var(--aviso-texto); }
 .papeis .em-falta .certo { display: none; }
 
 .papeis + .app-botao { margin-top: 10px; }
@@ -285,7 +284,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 9px 6px 23px;
-    background: #E4EDEA;
+    background: var(--app-barra);
 }
 
 .barra[hidden] { display: none; }
@@ -311,15 +310,15 @@
     transition: background 0.25s;
 }
 
-.barra button:hover .icone { background: #D2DFDA; }
+.barra button:hover .icone { background: var(--trilho); }
 
 /* o senhorio só tem três ecrãs na barra */
 .barra-senhorio { grid-template-columns: repeat(3, 1fr); }
 
 /* o ecrã aberto tem o ícone dentro de uma cápsula de cor */
-.barra .ativo { color: var(--escuro); font-weight: 800; }
+.barra .ativo { color: var(--texto); font-weight: 800; }
 .barra .ativo .icone,
-.barra .ativo:hover .icone { background: var(--menta); }
+.barra .ativo:hover .icone { background: var(--menta); color: var(--escuro); }
 
 
 /* =====================================================
@@ -343,7 +342,7 @@
     width: 28px;
     height: 28px;
     padding: 5px;
-    color: #6B4B00;
+    color: var(--aviso-texto);
 }
 
 /* cartão com a nota que a aplicação dá */
@@ -353,7 +352,7 @@
     border-radius: 28px;
     background:
         radial-gradient(circle at 85% 0, #17705F 0, rgba(23, 112, 95, 0) 70%),
-        var(--escuro);
+        var(--painel);
     color: #fff;
 }
 

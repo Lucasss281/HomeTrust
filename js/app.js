@@ -10,6 +10,7 @@
    7. Percurso em três passos
    8. Entrar, criar conta e sair
    9. Começar do zero
+   As funções t() e preco() traduzem e estão no js/idiomas.js.
 ===================================================== */
 
 
@@ -142,7 +143,7 @@ function desenharCasas() {
     const visiveis = casas.filter(function (casa) {
         if (casa.arrendada || casa.retirada) return false;
         const tipoCerto = tipoEscolhido === "todas" || casa.tipo === tipoEscolhido;
-        const textoCerto = simplificar(casa.nome + " " + casa.local).includes(procura);
+        const textoCerto = simplificar(t(casa.nome) + " " + casa.local).includes(procura);
         return tipoCerto && textoCerto;
     });
 
@@ -150,13 +151,13 @@ function desenharCasas() {
 
         const falta = casa.minima - nota;
         const selo = falta > 0
-            ? '<span class="selo-nota falta">Faltam ' + falta + " pontos</span>"
-            : '<span class="selo-nota">Pode candidatar-se</span>';
+            ? '<span class="selo-nota falta">' + t("Faltam {n} pontos", { n: falta }) + "</span>"
+            : '<span class="selo-nota">' + t("Pode candidatar-se") + "</span>";
 
         return '<button type="button" class="casa-cartao" data-casa="' + casa.id + '">'
             + '<span class="casa-foto"><img src="' + casa.imagem + '" alt="">' + selo + "</span>"
-            + '<span class="casa-linha"><span>' + casa.nome + "</span><span>" + casa.renda + "</span></span>"
-            + '<span class="casa-sub"><span>' + seguro(casa.local) + "</span><span>por mês</span></span>"
+            + '<span class="casa-linha"><span>' + t(casa.nome) + "</span><span>" + preco(casa.renda) + "</span></span>"
+            + '<span class="casa-sub"><span>' + seguro(casa.local) + "</span><span>" + t("por mês") + "</span></span>"
             + "</button>";
     }).join("");
 
@@ -202,9 +203,16 @@ function abrirAnuncio(id) {
 
     casaAberta = casas.find(function (casa) { return casa.id === id; });
 
-    ["nome", "local", "quartos", "area", "renda", "texto"].forEach(function (campo) {
-        el("anuncio-" + campo).textContent = casaAberta[campo];
-    });
+    el("anuncio-nome").textContent = t(casaAberta.nome);
+    el("anuncio-local").textContent = casaAberta.local;
+    el("anuncio-quartos").textContent = t(casaAberta.quartos);
+    el("anuncio-area").textContent = casaAberta.area;
+    el("anuncio-renda").textContent = preco(casaAberta.renda);
+
+    /* as casas anunciadas na demonstração não têm texto: faz-se um com os dados */
+    el("anuncio-texto").textContent = casaAberta.texto
+        ? t(casaAberta.texto)
+        : t("{nome} em {local}, com {area}.", { nome: t(casaAberta.nome), local: casaAberta.local, area: casaAberta.area });
 
     el("anuncio-foto").src = casaAberta.imagem;
 
@@ -217,11 +225,11 @@ function abrirAnuncio(id) {
     el("regua-nota").style.width = nota + "%";
     el("regua-minima").style.left = casaAberta.minima + "%";
     el("regua-frase").textContent = falta > 0
-        ? "O senhorio pede " + casaAberta.minima + ". Entregue o IRS para subir a nota."
-        : "O senhorio pede " + casaAberta.minima + ". Pode candidatar-se.";
+        ? t("O senhorio pede {n}. Entregue o IRS para subir a nota.", { n: casaAberta.minima })
+        : t("O senhorio pede {n}. Pode candidatar-se.", { n: casaAberta.minima });
 
     el("candidatar").disabled = falta > 0 || jaEnviada;
-    el("candidatar").textContent = jaEnviada ? "Já enviada" : "Candidatar-me";
+    el("candidatar").textContent = t(jaEnviada ? "Já enviada" : "Candidatar-me");
 
     mostrarEcra("anuncio");
     el("anuncio-nome").focus({ preventScroll: true });
@@ -257,12 +265,12 @@ function desenharCandidaturas() {
         if (item.estado === "recusada") resposta = "Recusada";
 
         const fases = ["Enviada", "Vista", resposta].map(function (fase, posicao) {
-            return "<li" + (posicao < FASE[item.estado] ? ' class="feita"' : "") + ">" + fase + "</li>";
+            return "<li" + (posicao < FASE[item.estado] ? ' class="feita"' : "") + ">" + t(fase) + "</li>";
         }).join("");
 
         return '<article class="candidatura ' + item.estado + '"><div class="candidatura-topo">'
             + '<img src="' + item.imagem + '" alt="">'
-            + "<div><b>" + item.nome + "</b><small>" + seguro(item.local) + ", " + item.renda + " por mês</small></div>"
+            + "<div><b>" + t(item.nome) + "</b><small>" + seguro(item.local) + ", " + preco(item.renda) + " " + t("por mês") + "</small></div>"
             + '</div><ol class="fases">' + fases + "</ol></article>";
     }).join("");
 }
@@ -279,7 +287,8 @@ el("candidatar").addEventListener("click", function () {
     atualizarListas();
     abrirAnuncio(casaAberta.id);     /* o botão passa a "Já enviada" */
 
-    mostrarSucesso("Candidatura enviada", "O senhorio já a recebeu, com a sua nota de " + nota + " pontos.", "Ver candidaturas", "candidaturas");
+    mostrarSucesso(t("Candidatura enviada"), t("O senhorio já a recebeu, com a sua nota de {n} pontos.", { n: nota }),
+        t("Ver candidaturas"), "candidaturas");
 
     if (casaAberta.id === "cascais") marcarPasso(3);
 });
@@ -296,7 +305,7 @@ let temporizador = null;
 function abrirCamara() {
     clearTimeout(temporizador);
     el("ecra-camara").classList.remove("a-analisar");
-    el("camara-frase").textContent = "Ponha o documento dentro da moldura";
+    el("camara-frase").textContent = t("Ponha o documento dentro da moldura");
     el("disparar").disabled = false;
     mostrarEcra("camara");
 }
@@ -306,7 +315,7 @@ el("abrir-camara").addEventListener("click", abrirCamara);
 el("disparar").addEventListener("click", function () {
 
     el("ecra-camara").classList.add("a-analisar");
-    el("camara-frase").textContent = "A verificar o documento…";
+    el("camara-frase").textContent = t("A verificar o documento…");
     el("disparar").disabled = true;
 
     temporizador = setTimeout(function () {
@@ -332,7 +341,7 @@ el("disparar").addEventListener("click", function () {
 
 function atualizarIrs() {
     el("irs-linha").classList.toggle("em-falta", !irsEntregue);
-    el("irs-estado").textContent = irsEntregue ? "1 fotografia" : "Falta entregar, vale " + PONTOS_IRS + " pontos";
+    el("irs-estado").textContent = irsEntregue ? t("1 fotografia") : t("Falta entregar, vale {n} pontos", { n: PONTOS_IRS });
     el("irs-pontos").textContent = irsEntregue ? PONTOS_IRS : 0;
     el("irs-barra").style.setProperty("--cheio", irsEntregue ? "100%" : "0%");
     el("abrir-camara").hidden = irsEntregue;
@@ -471,7 +480,7 @@ function escolherPerfil(novo) {
     });
 
     el("registar-nome").value = PERFIS[novo].nome;
-    el("registar-nota").textContent = PERFIS[novo].nota;
+    el("registar-nota").textContent = t(PERFIS[novo].nota);
 
     /* ao lado do telemóvel aparece o percurso deste perfil */
     el("percurso-inquilino").hidden = novo !== "inquilino";

@@ -35,9 +35,9 @@ function escolherCasa(id) {
         foto.classList.toggle("ativa", foto.dataset.casa === id);
     });
 
-    document.getElementById("placa-nome").textContent = casaEscolhida.nome;
-    document.getElementById("placa-local").textContent = casaEscolhida.local + " · " + casaEscolhida.detalhe;
-    document.getElementById("placa-renda").textContent = casaEscolhida.renda + "/mês";
+    document.getElementById("placa-nome").textContent = t(casaEscolhida.nome);
+    document.getElementById("placa-local").textContent = casaEscolhida.local + " · " + t(casaEscolhida.detalhe);
+    document.getElementById("placa-renda").textContent = preco(casaEscolhida.renda) + t("/mês");
     document.getElementById("placa-area").textContent = casaEscolhida.area;
     document.getElementById("placa-quartos").textContent = parseInt(casaEscolhida.quartos);
     document.getElementById("placa-minima").textContent = casaEscolhida.minima;
@@ -83,7 +83,7 @@ function comparar() {
     const falta = casaEscolhida.minima - nota;
     const resultado = document.getElementById("resultado");
 
-    resultado.textContent = falta > 0 ? "Faltam " + falta + " pontos" : "Pode candidatar-se";
+    resultado.textContent = falta > 0 ? t("Faltam {n} pontos", { n: falta }) : t("Pode candidatar-se");
     resultado.classList.toggle("falta", falta > 0);
 
     document.getElementById("medidor-nota").style.width = nota + "%";
@@ -123,3 +123,8 @@ function contarAte(final) {
 
 /* Ao abrir a página: Cascais, com os documentos já marcados no HTML */
 escolherCasa("cascais");
+
+/* Ao mudar de idioma escreve outra vez os dados da casa (a função t está no js/idiomas.js) */
+document.addEventListener("idioma", function () {
+    escolherCasa(casaEscolhida.id);
+});

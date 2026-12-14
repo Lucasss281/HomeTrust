@@ -45,6 +45,26 @@
     --baixa: #B93A26;
     --amarelo: #F2C94C;
 
+    /* Cores que mudam no modo escuro (a versão escura está no css/tema.css) */
+    --cabecalho: rgba(230, 236, 232, 0.95);
+    --cartao: #FFFFFF;          /* cartões, tabelas e folhas */
+    --forte: #0B2230;           /* botões principais e números */
+    --sobre-forte: #FFFFFF;     /* texto por cima da cor forte */
+    --forte-hover: #0F6B5C;
+    --painel: #0B2230;          /* caixas sempre escuras, com texto branco */
+    --rodape: #0B2230;
+    --realce: #A6E0D4;          /* risca por trás das palavras do título */
+    --faixa: #A6E0D4;           /* secção do senhorio na página da app */
+    --acao-fundo: #0F6B5C;      /* verde por trás de texto branco */
+    --aviso: #FFF1C9;
+    --aviso-texto: #6B4B00;
+    --cinza: #E3EAE8;           /* botões discretos */
+    --trilho: #DCE5E2;          /* parte vazia das barras */
+    --contorno: #7E949E;        /* linha à volta dos campos */
+    --dica: #6A808B;            /* exemplos dentro dos campos */
+    --app-fundo: #F3F6F5;
+    --app-barra: #E4EDEA;
+
     /* Tipografia */
     --fonte-titulos: "Figtree", Arial, sans-serif;   /* títulos na mesma letra do texto */
     --fonte-texto: "Figtree", Arial, sans-serif;
@@ -138,17 +158,17 @@ img { max-width: 100%; display: block; }
 .botao .icone { width: 18px; height: 18px; }
 
 .botao-escuro {
-    background: var(--escuro);
-    color: #fff;
+    background: var(--forte);
+    color: var(--sobre-forte);
 }
-.botao-escuro:hover { background: var(--acao); }
+.botao-escuro:hover { background: var(--forte-hover); }
 
 .botao-linha {
     background: transparent;
-    color: var(--escuro);
-    border-color: var(--escuro);
+    color: var(--forte);
+    border-color: var(--forte);
 }
-.botao-linha:hover { background: var(--escuro); color: #fff; }
+.botao-linha:hover { background: var(--forte); color: var(--sobre-forte); }
 
 .botao-menta {
     background: var(--menta);
@@ -172,7 +192,7 @@ img { max-width: 100%; display: block; }
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(230, 236, 232, 0.95);
+    background: var(--cabecalho);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--linha);
 }
@@ -180,7 +200,7 @@ img { max-width: 100%; display: block; }
 .cabecalho-dentro {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 20px;
     max-width: 1240px;
     height: 80px;
     white-space: nowrap;   /* as palavras do menu nunca partem em duas linhas */
@@ -195,7 +215,7 @@ img { max-width: 100%; display: block; }
     font-family: var(--fonte-titulos);
     font-size: 24px;
     font-weight: 800;
-    color: var(--escuro);
+    color: var(--texto);
     text-decoration: none;
 }
 
@@ -302,7 +322,7 @@ img { max-width: 100%; display: block; }
 
 /* realce menta por baixo da palavra */
 .inicio h1 mark {
-    background: linear-gradient(var(--menta), var(--menta)) no-repeat 0 88% / 100% 38%;
+    background: linear-gradient(var(--realce), var(--realce)) no-repeat 0 88% / 100% 38%;
     color: inherit;
     padding: 0 4px;
 }
@@ -457,7 +477,7 @@ img { max-width: 100%; display: block; }
     grid-template-columns: auto 1fr 264px;
     border-radius: 16px;
     overflow: hidden;
-    background: #fff;
+    background: var(--cartao);
     color: var(--texto);
     box-shadow: 0 24px 48px rgba(5, 18, 26, 0.35);
 }
@@ -474,6 +494,7 @@ img { max-width: 100%; display: block; }
     margin: 0;
     padding: 0 22px;
     background: var(--amarelo);
+    color: var(--escuro);
     font-size: 19px;
     font-weight: 800;
 }
@@ -537,6 +558,7 @@ img { max-width: 100%; display: block; }
 }
 
 .documentos label {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -551,7 +573,7 @@ img { max-width: 100%; display: block; }
 }
 
 .documentos label:hover { background: var(--fundo-2); }
-.documentos label:has(:checked) { background: var(--menta); }
+.documentos label:has(:checked) { background: var(--menta); color: var(--escuro); }
 .documentos label:has(:focus-visible) { outline: 3px solid var(--verde); outline-offset: 2px; }
 
 .documentos input {
@@ -572,7 +594,7 @@ img { max-width: 100%; display: block; }
     flex-direction: column;
     justify-content: center;
     padding: 14px 26px;
-    background: var(--escuro);
+    background: var(--painel);
     color: #fff;
 }
 
@@ -639,7 +661,7 @@ img { max-width: 100%; display: block; }
     margin-left: -2px;
     border-radius: 2px;
     background: #fff;
-    box-shadow: 0 0 0 2px var(--escuro);
+    box-shadow: 0 0 0 2px var(--painel);
     transition: left 0.5s ease;
 }
 
@@ -698,11 +720,11 @@ img { max-width: 100%; display: block; }
     cursor: pointer;
 }
 
-.separador:hover { color: var(--escuro); }
+.separador:hover { color: var(--texto); }
 
 .separador.ativo {
-    background: #fff;
-    color: var(--escuro);
+    background: var(--cartao);
+    color: var(--texto);
     box-shadow: 0 2px 8px rgba(11, 34, 48, 0.08);
 }
 
@@ -742,8 +764,8 @@ img { max-width: 100%; display: block; }
     height: 46px;
     margin-bottom: 20px;
     border-radius: 50%;
-    background: var(--escuro);
-    color: #fff;
+    background: var(--forte);
+    color: var(--sobre-forte);
     font-family: var(--fonte-titulos);
     font-size: 19px;
     font-weight: 700;
@@ -837,7 +859,7 @@ img { max-width: 100%; display: block; }
 .tabela th {
     text-align: left;
     padding: 10px 0;
-    border-bottom: 2px solid var(--escuro);
+    border-bottom: 2px solid var(--forte);
     font-size: 14px;
     color: var(--texto-suave);
 }
@@ -866,7 +888,7 @@ img { max-width: 100%; display: block; }
     padding: 14px 16px;
     border-radius: 10px;
     border-left: 5px solid;
-    background: #fff;
+    background: var(--cartao);
     font-size: 15px;
     color: var(--texto-suave);
 }
@@ -946,7 +968,7 @@ img { max-width: 100%; display: block; }
     padding: 28px 24px;
     border-right: 1px solid var(--linha);
     border-bottom: 1px solid var(--linha);
-    background: #fff;
+    background: var(--cartao);
 }
 
 
@@ -987,7 +1009,7 @@ img { max-width: 100%; display: block; }
 .planos {
     width: 100%;
     border-collapse: collapse;
-    background: #fff;
+    background: var(--cartao);
     border-radius: 18px;
     overflow: hidden;
     box-shadow: var(--sombra);
@@ -1105,7 +1127,7 @@ img { max-width: 100%; display: block; }
     margin-bottom: 24px;
     padding: 18px 28px;
     border-radius: 14px;
-    background: var(--escuro);
+    background: var(--painel);
     color: #C9D9E0;
 }
 
@@ -1141,7 +1163,7 @@ img { max-width: 100%; display: block; }
 ===================================================== */
 
 .rodape {
-    background: var(--escuro);
+    background: var(--rodape);
     color: #C9D9E0;
 }
 
@@ -1237,7 +1259,7 @@ img { max-width: 100%; display: block; }
     margin: 0;
     padding: 8px 32px;
     border-radius: 20px;
-    background: #fff;
+    background: var(--cartao);
     color: var(--texto);
     box-shadow: 0 24px 48px rgba(5, 18, 26, 0.35);
 }
@@ -1271,7 +1293,7 @@ img { max-width: 100%; display: block; }
 .area {
     padding: 40px;
     border-radius: 20px;
-    background: #fff;
+    background: var(--cartao);
     border: 1px solid var(--linha);
 }
 
@@ -1307,8 +1329,8 @@ img { max-width: 100%; display: block; }
 }
 
 .area-escura {
-    background: var(--escuro);
-    border-color: var(--escuro);
+    background: var(--painel);
+    border-color: var(--painel);
     color: #fff;
 }
 
@@ -1376,7 +1398,7 @@ img { max-width: 100%; display: block; }
     gap: 20px;
     padding: 24px;
     border-radius: 16px;
-    background: #fff;
+    background: var(--cartao);
     border: 1px solid var(--linha);
 }
 
@@ -1394,13 +1416,14 @@ img { max-width: 100%; display: block; }
     height: 64px;
     border-radius: 50%;
     background: var(--menta);
+    color: var(--escuro);
     font-family: var(--fonte-titulos);
     font-size: 22px;
     font-weight: 800;
     object-fit: cover;
 }
 
-.equipa article:nth-child(2) .foto { background: var(--escuro); color: #fff; }
+.equipa article:nth-child(2) .foto { background: var(--painel); color: #fff; }
 
 
 /* =====================================================
