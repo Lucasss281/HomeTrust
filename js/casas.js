@@ -2,7 +2,7 @@
    CASAS DE EXEMPLO E PONTOS
    Usado na página inicial (js/inicio.js) e na app
    (js/app.js). Mudar aqui muda nas duas.
-   Nota: os textos da placa no index.html são só o que
+   Nota: os textos da placa no hometrust.html são só o que
    aparece antes de o JavaScript correr.
 ===================================================== */
 

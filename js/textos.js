@@ -266,6 +266,7 @@ const TEXTOS = {
     "Empresas e particulares": ["Businesses and individuals", "Entreprises et particuliers", "Empresas y particulares"],
     "Atendimento": ["Service", "Accueil", "Atención"],
     "Presencial e online": ["In person and online", "Sur place et en ligne", "Presencial y en línea"],
+    "Online": ["Online", "En ligne", "En línea"],
     "Horário": ["Opening hours", "Horaires", "Horario"],
     "Segunda a sexta, 9h00 – 18h00": ["Monday to Friday, 9 am – 6 pm", "Lundi au vendredi, 9h00 – 18h00", "Lunes a viernes, 9:00 – 18:00"],
     "Projeto principal": ["Main project", "Projet principal", "Proyecto principal"],

@@ -1,5 +1,5 @@
 /* =====================================================
-   INÍCIO INTERATIVO (só na página index.html)
+   INÍCIO INTERATIVO (só na página hometrust.html)
    1. Escolher a casa: muda a fotografia e os dados
    2. Marcar documentos: muda a nota
    3. Comparar a nota com a que o senhorio pede
